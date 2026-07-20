@@ -1,4 +1,5 @@
 import { BadRequestException, Controller, Get, Query } from "@nestjs/common";
+import { ApiBadRequestResponse, ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 import {
   parseBool,
@@ -6,6 +7,7 @@ import {
   parsePage,
   parsePageSize,
 } from "../../platform/shared/query-parsing";
+import { ApiErrorResponseDto } from "../../platform/swagger/api-error.dto";
 
 import type { UniqueVacanciesResponse } from "./dedup.contract";
 import { DedupService } from "./dedup.service";
@@ -14,10 +16,14 @@ const DEFAULT_PAGE_SIZE = 25;
 const CONFIDENCE_VALUES = ["gold", "confirmed", "all"] as const;
 
 @Controller("operator/unique-vacancies")
+@ApiTags("operator dedup")
+@ApiBadRequestResponse({ description: "Invalid query parameter.", type: ApiErrorResponseDto })
 export class DedupController {
   constructor(private readonly dedup: DedupService) {}
 
   @Get()
+  @ApiOperation({ summary: "List vacancy dedup groups" })
+  @ApiOkResponse({ description: "Paged unique-vacancy groups with dedup confidence metadata." })
   list(
     @Query("crossSource") rawCrossSource?: string,
     @Query("minSimilarity") rawMinSimilarity?: string,

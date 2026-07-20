@@ -1,0 +1,12 @@
+flowchart TD
+  A[Source RSS] --> B[Fetch + raw payload]
+  B --> C[Bronze ingest / record]
+  C --> D[Extraction]
+  D --> E[Transactional vacancy loader]
+  E --> F[Dedup]
+  F --> G[Feed / CV ranking]
+  G --> H[Subscription matcher]
+  H --> I[Telegram page]
+  I --> J[Sent-notification ledger]
+  I --> K[/go redirect]
+  K --> L[Apply-click analytics]

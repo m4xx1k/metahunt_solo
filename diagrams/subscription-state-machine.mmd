@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> Pending: create subscription
+  Pending --> Linked: Telegram /start UUID
+  Linked --> Active: chat is assigned / is_active=true
+  Active --> Matching: hourly digest schedule
+  Matching --> Active: no eligible vacancy
+  Matching --> Delivering: unseen matches
+  Delivering --> Active: Telegram sent + ledger write
+  Active --> Paused: account preference
+  Paused --> Active: resume
+  Active --> Unsubscribed: /stop or account delete
+  Pending --> Unsubscribed: abandoned / deleted
+  Unsubscribed --> [*]

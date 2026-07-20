@@ -1,4 +1,7 @@
 import { BadRequestException, Body, Controller, Post } from "@nestjs/common";
+import { ApiBadRequestResponse, ApiCreatedResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+
+import { ApiErrorResponseDto } from "../../platform/swagger/api-error.dto";
 
 import {
   ALLOWED_SIGNUP_SOURCES,
@@ -10,10 +13,17 @@ import {
 import { UsersService } from "./users.service";
 
 @Controller("users")
+@ApiTags("users")
 export class UsersController {
   constructor(private readonly users: UsersService) {}
 
   @Post("subscribe")
+  @ApiOperation({ summary: "Subscribe an email to the waitlist/newsletter" })
+  @ApiCreatedResponse({ description: "Subscription result." })
+  @ApiBadRequestResponse({
+    description: "Invalid email or signup source.",
+    type: ApiErrorResponseDto,
+  })
   async subscribe(@Body() body: Partial<SubscribeRequest>): Promise<SubscribeResponse> {
     const email = typeof body?.email === "string" ? body.email.trim() : "";
     if (!email) {

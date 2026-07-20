@@ -1,4 +1,7 @@
 import { Controller, Get, NotFoundException, Param, Post } from "@nestjs/common";
+import { ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+
+import { ApiErrorResponseDto } from "../../platform/swagger/api-error.dto";
 
 import { DigestService } from "./digest.service";
 
@@ -6,11 +9,15 @@ import { DigestService } from "./digest.service";
 // response carries the counts. The fast local-test hook and an operator
 // "re-send now"; the scheduled path uses notifySubscribersWorkflow, not this.
 @Controller("digest")
+@ApiTags("digest")
 export class DigestController {
   constructor(private readonly digest: DigestService) {}
 
   /** Dry-run match, no send. `{ total, label, titles }`. */
   @Get("preview/:subscriptionId")
+  @ApiOperation({ summary: "Preview digest matches for one subscription without sending" })
+  @ApiOkResponse({ description: "Matched vacancies and preview metadata." })
+  @ApiNotFoundResponse({ description: "Subscription was not found.", type: ApiErrorResponseDto })
   async preview(@Param("subscriptionId") subscriptionId: string) {
     const result = await this.digest.preview(subscriptionId);
     if (!result) throw new NotFoundException("subscription not found");
@@ -19,12 +26,16 @@ export class DigestController {
 
   /** Deliver to every active subscription. `{ subscriptions, sent }`. */
   @Post("run")
+  @ApiOperation({ summary: "Run digest delivery for all active subscriptions" })
+  @ApiOkResponse({ description: "Delivery counts." })
   runAll(): Promise<{ subscriptions: number; sent: number }> {
     return this.digest.runForAllActive();
   }
 
   /** Deliver to one subscription. `{ sent }` (0 if gone or nothing new). */
   @Post("run/:subscriptionId")
+  @ApiOperation({ summary: "Run digest delivery for one subscription" })
+  @ApiOkResponse({ description: "Sent count for this subscription." })
   async runOne(@Param("subscriptionId") subscriptionId: string): Promise<{ sent: number }> {
     return { sent: await this.digest.deliver(subscriptionId) };
   }
