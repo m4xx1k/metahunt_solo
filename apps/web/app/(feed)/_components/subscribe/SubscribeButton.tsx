@@ -13,7 +13,13 @@ import { subscriptionsApi, type SubscriptionParams } from "@/lib/api/subscriptio
 // `about:blank`) so the popup blocker doesn't eat the post-fetch navigation,
 // then point it at the deep link once the row exists. Every tap creates a new
 // subscription (dedup of identical filters happens later, at `/start` time).
-export function SubscribeButton({ params }: { params: SubscriptionParams }) {
+export function SubscribeButton({
+  params,
+  disabled = false,
+}: {
+  params: SubscriptionParams;
+  disabled?: boolean;
+}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const analytics = useAnalytics();
 
@@ -44,7 +50,7 @@ export function SubscribeButton({ params }: { params: SubscriptionParams }) {
       variant="primary"
       size="sm"
       className="w-full"
-      disabled={isSubmitting}
+      disabled={isSubmitting || disabled}
       onClick={handleSubscribe}
     >
       Get alerts on Telegram

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -18,8 +17,7 @@ import type { TrackAxis } from "@/features/tracks/TrackAxisSection";
 import type { VacancyAggregates } from "@/lib/api/aggregates";
 import type { TrackDto } from "@/lib/api/tracks";
 import { useFeedSearch } from "../_hooks/use-feed-search";
-import { ColdRecsTeaser } from "./ColdRecsTeaser";
-import { CvDropzone } from "./CvDropzone";
+import { ActionBand } from "./ActionBand";
 
 // The feed's interactive island (MET-144 step 7b: no cold/warm fork left). It
 // owns upload, CV switching and sample picking; `<FeedShell>` owns the query,
@@ -75,19 +73,14 @@ export function FeedShellIsland({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
   const triggerUpload = useCallback(() => fileInputRef.current?.click(), []);
-  // After acting on the upload bar, park it just under the sticky header
-  // (scroll-margin clears it). On mobile the bar is fixed at the bottom, so
-  // bring the content it controls up to the top instead.
+  // After acting on the band, park it just under the sticky header
+  // (scroll-margin clears it) so the feed it controls is what fills the screen.
   const scrollToControls = useCallback(() => {
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        const target = window.matchMedia("(min-width: 640px)").matches
-          ? barRef.current
-          : contentRef.current;
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        barRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       }),
     );
   }, []);
@@ -197,26 +190,25 @@ export function FeedShellIsland({
           if (file) onFile(file);
         }}
         className={cn(
-          // Fixed thumb-bar at the bottom on mobile; a static top bar from sm up.
-          "z-40 sm:z-30 flex items-center gap-3 border-t px-3 py-2.5 transition-colors",
-          "fixed inset-x-0 bottom-0 sm:static sm:border sm:scroll-mt-24",
+          "scroll-mt-24 border px-4 py-3.5 transition-colors",
           dragging ? "border-accent bg-accent/5" : "border-border bg-bg-card",
         )}
       >
-        <div className="ml-auto">
-          <CvDropzone onClick={triggerUpload} busy={uploading} />
-        </div>
+        <ActionBand
+          mode={isSample ? "sample" : realCandidateId != null ? "cv" : "none"}
+          busy={uploading}
+          onUpload={triggerUpload}
+          samples={samples}
+          sampleLabel={sampleLabel}
+          onPickSample={(id) => {
+            setSample(id);
+            scrollToControls();
+          }}
+          onClearSample={() => setSample(null)}
+        />
       </div>
 
-      <div ref={contentRef} className="flex scroll-mt-24 flex-col gap-4">
-        {/* CV-privacy print attached to the upload control — kept out of the
-            control bar's flex row so it can't stretch it. */}
-        <Link
-          href="/privacy#cv"
-          className="-mt-2 self-end font-mono text-[9px] uppercase tracking-wider text-text-muted transition-colors hover:text-accent"
-        >
-          AI processed · raw text not stored
-        </Link>
+      <div className="flex flex-col gap-4">
         {uploadError ? (
           <p className="border border-danger/40 bg-danger/5 px-4 py-2 font-mono text-xs text-danger">
             {uploadError}
@@ -249,29 +241,6 @@ export function FeedShellIsland({
                   onCandidateGone,
                 }
               : null
-          }
-          coldRail={
-            <div className="flex flex-col gap-4">
-              <ColdRecsTeaser onUpload={triggerUpload} />
-              {samples.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-2 font-mono text-2xs uppercase tracking-wider text-text-muted">
-                  <span>…or try a sample profile:</span>
-                  {samples.map((s) => (
-                    <button
-                      key={s.candidateId}
-                      type="button"
-                      onClick={() => {
-                        setSample(s.candidateId);
-                        scrollToControls();
-                      }}
-                      className="border border-border px-2.5 py-1 text-text-secondary transition-colors hover:border-accent hover:text-accent"
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-            </div>
           }
         />
       </div>

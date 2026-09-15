@@ -6,7 +6,7 @@ export const UPLOAD_BTN =
 export function CvDropzone({ onClick, busy = false }: { onClick: () => void; busy?: boolean }) {
   return (
     <button type="button" onClick={onClick} disabled={busy} className={UPLOAD_BTN}>
-      {busy ? "Reading…" : "+ Upload CV"}
+      {busy ? "читаю…" : "+ завантажити CV"}
     </button>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, type ReactNode } from "react";
+import { useCallback, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { cn, STICKY_RAIL } from "@/lib/utils";
@@ -13,10 +13,11 @@ import type { TrackAxis } from "@/features/tracks/TrackAxisSection";
 import type { VacancyAggregates } from "@/lib/api/aggregates";
 import type { TrackDto } from "@/lib/api/tracks";
 import type { ListVacanciesResponse } from "@/lib/api/vacancies";
+import { FRESHNESS_DAYS, DEFAULT_FRESHNESS } from "@/features/vacancy-filters/types";
 import { buildFeedListQuery, PAGE_SIZE, toSubscriptionParams } from "./feed-query";
 import { FeedFilters } from "./market/FeedFilters";
 import { FeedRail } from "./FeedRail";
-import { SubscribeButton } from "./subscribe/SubscribeButton";
+import { SubscribeBlock } from "./subscribe/SubscribeBlock";
 import { VacancyList } from "./vacancy-list/VacancyList";
 import { useRoleSuggestions } from "../_hooks/use-role-suggestions";
 
@@ -51,7 +52,6 @@ export function FeedShell({
   hideTrackTree,
   sampleIds,
   viewer = null,
-  coldRail,
 }: {
   aggregates: VacancyAggregates;
   tracks?: TrackDto[];
@@ -68,8 +68,6 @@ export function FeedShell({
   sampleIds: string[];
   /** A scoring viewer → sort controls, scored cards and the CV rail. */
   viewer?: FeedViewer | null;
-  /** Third column when there is no viewer (the CV-recs teaser + sample picks). */
-  coldRail?: ReactNode;
 }) {
   const searchParams = useSearchParams();
   const push = useShallowSearchParams();
@@ -105,7 +103,7 @@ export function FeedShell({
   const settling = query != null && settledFilters !== query;
 
   // A track with no effective axes matches nothing — render empty, don't query.
-  const { data, isFetching } = useResults({
+  const { data, isFetching, isError } = useResults({
     query: settledQuery ?? { page: 1, pageSize: PAGE_SIZE },
     enabled: settledQuery != null,
   });
@@ -124,6 +122,13 @@ export function FeedShell({
 
   const subscriptionParams = query ? toSubscriptionParams(query) : null;
 
+  // Null = the count is genuinely unknown (request failed, or nothing cached
+  // yet). A track with no effective axes is a real zero, not an unknown. Both
+  // the count and its window come from the SETTLED query so the rate can never
+  // divide a 30-day total by a 7-day window mid-refetch.
+  const knownTotal = isError ? null : settledQuery == null ? 0 : (data?.total ?? null);
+  const countedDays = settledQuery?.postedWithinDays ?? FRESHNESS_DAYS[DEFAULT_FRESHNESS];
+
   const goToOffset = useCallback(
     (target: number) =>
       push((n) => {
@@ -133,7 +138,7 @@ export function FeedShell({
     [push],
   );
 
-  const threeCol = viewer != null || coldRail != null;
+  const threeCol = viewer != null;
 
   return (
     <div
@@ -146,7 +151,14 @@ export function FeedShell({
     >
       <div className={cn("flex flex-col gap-4", threeCol && STICKY_RAIL)}>
         {/* The plain feed digest — the CV-ranked one lives in the viewer rail. */}
-        {!viewer && subscriptionParams ? <SubscribeButton params={subscriptionParams} /> : null}
+        {!viewer && subscriptionParams ? (
+          <SubscribeBlock
+            params={subscriptionParams}
+            total={knownTotal}
+            days={countedDays}
+            isFetching={isFetching || settling}
+          />
+        ) : null}
         <FeedFilters
           aggregates={aggregates}
           tracks={tracks}
@@ -187,8 +199,6 @@ export function FeedShell({
           onPickCv={viewer.onPickCv}
           onCandidateGone={viewer.onCandidateGone}
         />
-      ) : coldRail != null ? (
-        <div className={STICKY_RAIL}>{coldRail}</div>
       ) : null}
     </div>
   );
