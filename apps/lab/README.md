@@ -57,7 +57,7 @@ taxonomy migration once ran against this restore while reporting success
 (MET-133). The lab owns its own handle and touches nobody else's.
 
 ```
-02-pairs.sql        position-grain skill and pair tables (both aggregation rules)
+02-pairs.sql        anyOf cohort, position-grain skill and pair tables (both aggregation rules)
 03-confounders.sql  role and source conditioning
 04-export.sql       emits the artifact
 01-audit.sql        corpus audit — run by hand, not part of the build
@@ -79,11 +79,19 @@ never regenerated**. It records what a strong edge actually means:
 | `IMPLIES` | `pair[0]` implies `pair[1]` — directional |
 | `CONTESTED` | depends on the vacancy; no single answer is honest |
 
-Co-occurrence cannot tell these apart. A substitute pair and a complement pair
-produce identical counts — the distinguishing word ("or" vs "and") is discarded
-at extraction — so no NPMI threshold recovers it. Measured on the top 150 edges:
-neither symmetry nor `node_tech_meta` category separates them. I2C/SPI are
-complements at symmetry 1.00; WireGuard/OpenVPN are substitutes at 0.93.
+Co-occurrence alone cannot tell these apart, but extraction now can: a posting's
+"A or B" is stored as one requirement whose skills share a `requirement_group`.
+Every edge carries `substituteRate` — the share of its positions that offered the
+pair as alternatives — and an `observed` verdict (`SUBSTITUTE` ≥ 0.5, `COMPLEMENT`
+≤ 0.2, `MIXED` between). Those cutoffs were set against this file: on the anyOf
+cohort no hand-labelled SUBSTITUTE lands at `COMPLEMENT` and no COMPLEMENT at
+`SUBSTITUTE`. The hand labels stay for `IMPLIES`, which "or" groups cannot
+express, and as the calibration set.
+
+Only positions extracted under the anyOf contract enter the graph
+(`metalab_cohort`). Older extractions flattened every "or" into "and", so mixing
+them in would read alternatives as companions. The marker is the shape of the
+stored answer, not a date.
 
 Labels are keyed by **canonical skill name**, because node indices shift on every
 rebuild. That makes them vulnerable to a taxonomy rename instead, so:
@@ -92,22 +100,22 @@ rebuild. That makes them vulnerable to a taxonomy rename instead, so:
 pnpm --filter @metahunt/lab lab:relations   # coverage + drift; exits 1 on drift
 ```
 
-Run it after any taxonomy migration. An orphaned label is worse than a missing
-one — the graph silently goes back to reading substitutes as complements.
+Run it after any taxonomy migration, and after `lab:data`: it also prints the hand
+label × observed table, which is how a threshold change gets checked.
 
 ## What the numbers mean
 
-Every figure is an **observed association** in this corpus — two job boards over
-roughly 14 weeks — not the labour market, not causation, and never a claim that a
-vacancy is currently open. The methodology panel in the app states the contract,
-the denominators and the limits; read it before quoting anything.
+Every figure is an **observed association** in this corpus — two job boards, only
+positions extracted under the anyOf contract (about five weeks) — not the labour
+market, not causation, and never a claim that a vacancy is currently open. The
+methodology panel in the app states the contract, the denominators and the limits;
+read it before quoting anything.
 
 Two limits worth repeating here:
 
-- the required / optional split is an LLM output with no golden set behind it
-  (MET-24, MET-76, MET-77), so every number inherits that error;
-- a strong link is not advice. The strongest surviving edge in the graph is
-  TensorFlow / PyTorch, which are substitutes.
+- the required / optional split and the "or" groups are LLM output with only a
+  small golden set behind them, so every number inherits that error;
+- a strong link is not advice, even once "or" and "and" are separated.
 
 ## Reading the metrics
 
@@ -117,6 +125,9 @@ Two limits worth repeating here:
 | `P(B\|A)` | of the positions asking for A, what share also ask for B |
 | `lift` | how many times more often than chance would predict |
 | `NPMI` | the same idea on a −1…+1 scale, for ranking |
+| `substituteRate` | of the positions with both, what share offered them as "A or B" |
+| `complementNpmi` | NPMI over the "A and B" positions only — what the map ranks by |
+| `observed` | `SUBSTITUTE` / `MIXED` / `COMPLEMENT`, cut from `substituteRate` |
 
 Rank by NPMI, explain with lift, and always check `pairs` before believing
 either. Raw co-occurrence alone is never evidence of a relationship: SQL + Python

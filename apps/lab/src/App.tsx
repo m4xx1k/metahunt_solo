@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import raw from "./data/graph.json";
 import curatedRaw from "./data/pair-relations.json";
 import type { Graph, PairRelations } from "./types";
-import { buildAdjacency, fmt } from "./lib/graph";
+import { buildAdjacency, fmt, pct } from "./lib/graph";
 import { MapView } from "./views/Map";
 import { RelationsView } from "./views/Relations";
 import { Roles } from "./views/Roles";
@@ -107,6 +107,13 @@ function Methodology() {
         <Row k="Aggregation" v={contract.positionSkillRule} />
         <Row k="Eligibility" v={contract.skillEligibility} />
         <Row k="Layer" v={contract.requirementLayer} />
+        <Row k="Cohort" v={`${contract.cohort} · ${fmt(provenance.cohortPositions)} positions`} />
+        <Row
+          k="Or / and"
+          v={`“or” in ≥ ${pct(contract.substituteMin)} of shared positions = alternatives · ≤ ${pct(
+            contract.complementMax,
+          )} = asked together · between = mixed`}
+        />
         <Row
           k="Thresholds"
           v={`skill ≥ ${contract.minSkillSupport} · pair ≥ ${contract.minPairSupport} · role ≥ ${contract.minRolePositions}`}
@@ -123,16 +130,16 @@ function Methodology() {
 
       <div className="mt-4 max-w-[64ch] border-l-2 border-trap pl-3.5 text-[0.82rem] leading-relaxed text-ink-2">
         <p>
-          Observed association in this corpus — two job boards over 14 weeks — not the labour market,
-          not causation, and no claim that any vacancy is still open. The required/optional split is
-          an LLM output with no golden set behind it (MET-24, MET-76, MET-77), so every number here
-          inherits that error. Prompt and taxonomy versions are not recorded per row, so a version
-          artifact cannot be ruled out.
+          Observed association in this corpus — two job boards, positions published{" "}
+          {provenance.corpusStart} → {provenance.corpusEnd} and extracted under the “A or B”
+          contract — not the labour market, not causation, and no claim that any vacancy is still
+          open. Older positions are left out: their extraction flattened every “or” into “and”. The
+          required/optional split and the “or” groups are LLM output checked only against a small
+          golden set, so every number here inherits that error.
         </p>
         <p className="mt-2">
-          A strong link is not advice: the strongest surviving edge in this graph is
-          TensorFlow/PyTorch, which are substitutes. The maths is right; &quot;learn them
-          together&quot; would be wrong.
+          A strong link is still not advice. The graph now separates “or” from “and”, but a pair
+          that vacancies ask for together describes vacancies, not a learning plan.
         </p>
       </div>
     </>
