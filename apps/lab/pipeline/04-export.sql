@@ -10,7 +10,8 @@
 
 WITH params AS (
   SELECT 'rep'::text AS rule, 25::int AS min_skill_support, 10::int AS min_pair_support,
-         300::int AS min_role_positions
+         150::int AS min_role_positions,
+         0.5::float8 AS substitute_min, 0.2::float8 AS complement_max
 ),
 -- Edges reference nodes by their ordinal in the `nodes` array rather than by
 -- UUID. Two 36-char ids per edge dominated the artifact; the index costs ~4.
@@ -29,9 +30,11 @@ node_rows AS (
            'category',   tm.category,
            'stack',      tm.stack,
            'isCore',     tm.is_core,
-           'generic',    tm.generic
+           'generic',    tm.generic,
+           'kind',       n.kind
          ) ORDER BY s.support DESC, s.node_id) AS v
   FROM metalab_skill s
+  JOIN nodes n ON n.id = s.node_id
   LEFT JOIN node_tech_meta tm ON tm.node_id = s.node_id
   CROSS JOIN params p
   WHERE s.rule = p.rule AND s.support >= p.min_skill_support
@@ -44,7 +47,17 @@ edge_rows AS (
            'pBgivenA', round(e.p_b_given_a::numeric, 4),
            'pAgivenB', round(e.p_a_given_b::numeric, 4),
            'lift',   round(e.lift::numeric, 3),
-           'npmi',   round(e.npmi::numeric, 4)
+           'npmi',   round(e.npmi::numeric, 4),
+           'substitutePairs', e.substitute_positions,
+           'substituteRate',  round(e.substitute_rate::numeric, 4),
+           'complementNpmi',  round(e.complement_npmi::numeric, 4),
+           -- Thresholds calibrated against pair-relations.json on the anyOf
+           -- cohort: no hand-labelled SUBSTITUTE lands at <=0.2, no COMPLEMENT at >=0.5.
+           'observed', CASE
+             WHEN e.substitute_rate >= p.substitute_min THEN 'SUBSTITUTE'
+             WHEN e.substitute_rate <= p.complement_max THEN 'COMPLEMENT'
+             ELSE 'MIXED'
+           END
          ) ORDER BY e.npmi DESC) AS v
   FROM metalab_edge e
   JOIN node_idx ia ON ia.node_id = e.a_id
@@ -140,15 +153,23 @@ SELECT jsonb_build_object(
     'positionSkillRule','representative member only',
     'skillEligibility', 'nodes.type=SKILL AND nodes.status=VERIFIED',
     'requirementLayer', 'REQUIRED only (position_nodes.is_required)',
+    'cohort',           'positions extracted under the anyOf contract (metalab_cohort)',
+    'substituteMin',    (SELECT substitute_min FROM params),
+    'complementMax',    (SELECT complement_max FROM params),
     'livenessClaim',    'none',
     'minSkillSupport',  (SELECT min_skill_support FROM params),
     'minPairSupport',   (SELECT min_pair_support FROM params),
     'minRolePositions', (SELECT min_role_positions FROM params)
   ),
   'provenance', jsonb_build_object(
-    'snapshot',      'Railway prod pg_dump, 2026-08-07',
-    'corpusStart',   (SELECT min(loaded_at)::date FROM postings),
-    'corpusEnd',     (SELECT max(loaded_at)::date FROM postings),
+    'snapshot',      'Railway prod pg_dump, 2026-09-25',
+    'corpusStart',   (SELECT min(v.published_at)::date FROM metalab_cohort c
+                        JOIN unique_vacancies uv ON uv.id = c.position_id
+                        JOIN vacancies v ON v.id = uv.canonical_vacancy_id),
+    'corpusEnd',     (SELECT max(v.published_at)::date FROM metalab_cohort c
+                        JOIN unique_vacancies uv ON uv.id = c.position_id
+                        JOIN vacancies v ON v.id = uv.canonical_vacancy_id),
+    'cohortPositions', (SELECT count(*) FROM metalab_cohort),
     'postings',      (SELECT count(*) FROM postings),
     'positions',     (SELECT count(*) FROM positions),
     'nPositions',    (SELECT n_positions FROM metalab_corpus WHERE rule='rep'),
@@ -160,5 +181,9 @@ SELECT jsonb_build_object(
   'sources',     (SELECT v FROM sources),
   'nodes',       (SELECT v FROM node_rows),
   'edges',       (SELECT v FROM edge_rows),
-  'roles',       (SELECT v FROM role_rows)
+  'roles',       (SELECT v FROM role_rows),
+  -- Every VERIFIED skill name, below the support floor too: lets the curated
+  -- labels tell a renamed skill (drift) from one that is merely rare here.
+  'vocabulary',  (SELECT jsonb_agg(canonical_name ORDER BY canonical_name)
+                  FROM nodes WHERE type = 'SKILL' AND status = 'VERIFIED')
 );
