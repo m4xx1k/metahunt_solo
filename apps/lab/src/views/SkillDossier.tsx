@@ -33,8 +33,9 @@ export function SkillDossier({
     () => neighboursOf(graph, adj, selected, graph.contract.minPairSupport).sort((a, b) => b.p - a.p),
     [adj, graph, selected],
   );
-  const core = neighbours.filter((n) => n.p >= 0.6).slice(0, companionLimit);
-  const periphery = neighbours.filter((n) => n.p >= 0.2 && n.p < 0.6).slice(0, companionLimit);
+  const companions = neighbours.filter((n) => n.observed !== "SUBSTITUTE");
+  const core = companions.filter((n) => n.p >= 0.6).slice(0, companionLimit);
+  const periphery = companions.filter((n) => n.p >= 0.2 && n.p < 0.6).slice(0, companionLimit);
   const relations = useMemo(() => {
     const matching: DossierRelation[] = [];
     for (const pair of curated.pairs) {
@@ -44,7 +45,20 @@ export function SkillDossier({
     }
     return matching;
   }, [curated.pairs, skill.name]);
-  const forks = relations.filter((r) => r.relation === "SUBSTITUTE");
+  const observedForks = neighbours
+    .filter((n) => n.observed === "SUBSTITUTE")
+    .sort((a, b) => b.substitutePairs - a.substitutePairs)
+    .map((n): DossierRelation => ({
+      name: n.node.name,
+      relation: "SUBSTITUTE",
+      note: `“or” in ${pct(n.substituteRate)} · ${fmt(n.substitutePairs)} positions`,
+    }));
+  const forks = [
+    ...observedForks,
+    ...relations
+      .filter((r) => r.relation === "SUBSTITUTE" && !observedForks.some((f) => f.name === r.name))
+      .map((r) => ({ ...r, note: r.note ? `reviewed · ${r.note}` : "reviewed" })),
+  ];
   const prerequisites = curated.pairs
     .filter((pair) => pair.relation === "IMPLIES" && pair.pair[0] === skill.name)
     .map((pair) => ({ name: pair.pair[1], relation: pair.relation, note: pair.note }));
@@ -101,23 +115,23 @@ export function SkillDossier({
       <div className={sidebar ? "grid gap-3" : "grid gap-5 lg:grid-cols-2"}>
         <CompanionCard
           title="Often requested together"
-          note="in at least 60% of positions that ask for this skill"
+          note="required alongside it in at least 60% of its positions"
           rows={core}
           empty="No companion clears 60% in this snapshot."
           onSelect={onSelect}
         />
         <CompanionCard
           title="Sometimes requested together"
-          note="in 20–59% of positions that ask for this skill"
+          note="required alongside it in 20–59% of its positions"
           rows={periphery}
           empty="No companion falls in this range."
           onSelect={onSelect}
         />
         <RelationCard
           title="Where the market asks you to choose"
-          note="hand-reviewed SUBSTITUTE labels; one is enough"
+          note="offered as alternatives in the same vacancy; one is enough"
           rows={forks}
-          empty="No reviewed substitute pair for this skill yet."
+          empty="No alternative observed for this skill."
           onSelect={(name) => pick(name)}
         />
         <RelationCard
@@ -156,6 +170,7 @@ export function SkillDossier({
                 <th className={thLeft}>Skill</th>
                 <th className={th}>Shared positions</th>
                 <th className={th}>Asked alongside</th>
+                <th className={th}>Offered as “or”</th>
                 <th className={th}>Association</th>
               </tr>
             </thead>
@@ -169,6 +184,7 @@ export function SkillDossier({
                   <td className={tdName}>{neighbour.node.name}</td>
                   <td className={td}>{fmt(neighbour.pairs)}</td>
                   <td className={td}>{pct(neighbour.p)}</td>
+                  <td className={td}>{pct(neighbour.substituteRate)}</td>
                   <td className={td}>{neighbour.npmi.toFixed(3)} NPMI</td>
                 </tr>
               ))}
@@ -178,9 +194,10 @@ export function SkillDossier({
       </details>
 
       <HowItWorks onOpenFaq={onOpenFaq}>
-        The first two cards group every companion by the share of this skill&apos;s positions where it
-        also appears; the cutoffs are display labels, not a claim of causation. “Choose” and
-        “implied foundations” appear only when a pair has been reviewed by hand.
+        The first two cards count only positions that require both skills; a pair the vacancy
+        offered as “A or B” is listed under “choose” instead. The cutoffs are display labels,
+        not a claim of causation. “Implied foundations” appear only when a pair has been
+        reviewed by hand.
       </HowItWorks>
     </>
   );
@@ -214,7 +231,7 @@ function CompanionCard({
           >
             <span className="text-sm text-ink-2">{row.node.name}</span>
             <span className="font-mono text-xs text-ink-3">
-              {pct(row.p)} · {fmt(row.pairs)} positions
+              {pct(row.p)} · {fmt(row.together)} positions
             </span>
           </button>
         )}
