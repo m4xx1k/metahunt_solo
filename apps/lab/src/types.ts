@@ -12,7 +12,12 @@ export type SkillNode = {
   stack: string | null;
   isCore: boolean | null;
   generic: boolean | null;
+  kind: "TECH" | "CONCEPT" | "SOFT" | null;
 };
+
+/** Verdict from anyOf groups: the share of a pair's positions that offered the two
+ *  skills as alternatives ("A or B"), cut at contract.substituteMin / complementMax. */
+export type ObservedRelation = "SUBSTITUTE" | "MIXED" | "COMPLEMENT";
 
 /** Endpoints are indices into `nodes`, not UUIDs — two 36-char ids per edge
  *  dominated the artifact size. */
@@ -24,11 +29,16 @@ export type Edge = {
   pAgivenB: number;
   lift: number;
   npmi: number;
+  substitutePairs: number;
+  substituteRate: number;
+  /** NPMI over "A and B" positions only; null when the pair was never asked for together. */
+  complementNpmi: number | null;
+  observed: ObservedRelation;
 };
 
 /** In-role edges carry no NPMI: within a segment the marginals shift, and the
  *  honest comparison against the global number is lift, not a rescaled NPMI. */
-export type RoleEdge = Omit<Edge, "npmi">;
+export type RoleEdge = Pick<Edge, "a" | "b" | "pairs" | "pBgivenA" | "pAgivenB" | "lift">;
 
 export type Role = {
   id: string;
@@ -43,6 +53,9 @@ export type Contract = {
   positionSkillRule: string;
   skillEligibility: string;
   requirementLayer: string;
+  cohort: string;
+  substituteMin: number;
+  complementMax: number;
   livenessClaim: string;
   minSkillSupport: number;
   minPairSupport: number;
@@ -56,6 +69,7 @@ export type Provenance = {
   postings: number;
   positions: number;
   nPositions: number;
+  cohortPositions: number;
   generatedAt: string;
   experiment: string;
   issue: string;
@@ -69,6 +83,8 @@ export type Graph = {
   nodes: SkillNode[];
   edges: Edge[];
   roles: Role[];
+  /** Every VERIFIED skill name, including those below the support floor. */
+  vocabulary: string[];
 };
 
 export type Relation = "SUBSTITUTE" | "COMPLEMENT" | "IMPLIES" | "CONTESTED";
@@ -96,8 +112,13 @@ export type Neighbour = {
   node: SkillNode;
   index: number;
   pairs: number;
-  /** P(neighbour | selected) — always oriented away from the selected skill. */
+  /** Positions asking for both ("and") — `pairs` minus the "or" positions. */
+  together: number;
+  /** together / support(selected): always oriented away from the selected skill. */
   p: number;
+  substitutePairs: number;
+  substituteRate: number;
+  observed: ObservedRelation;
   lift: number;
   npmi: number;
 };

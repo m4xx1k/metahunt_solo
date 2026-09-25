@@ -19,8 +19,14 @@ export function buildAdjacency(edges: readonly Edge[]): Map<number, Edge[]> {
   return adj;
 }
 
+/** Share of the selected skill's positions that also require the other one — "and"
+ *  only: positions offering the two as alternatives are left out. */
+export function togetherShare(graph: Graph, e: Edge, selected: number): number {
+  return (e.pairs - e.substitutePairs) / graph.nodes[selected].support;
+}
+
 /** Orient an edge away from the selected skill: `p` always reads
- *  P(neighbour | selected), never the other direction. */
+ *  P(neighbour required too | selected), never the other direction. */
 export function neighboursOf(
   graph: Graph,
   adj: Map<number, Edge[]>,
@@ -35,7 +41,11 @@ export function neighboursOf(
       node: graph.nodes[other],
       index: other,
       pairs: e.pairs,
-      p: e.a === index ? e.pBgivenA : e.pAgivenB,
+      together: e.pairs - e.substitutePairs,
+      p: togetherShare(graph, e, index),
+      substitutePairs: e.substitutePairs,
+      substituteRate: e.substituteRate,
+      observed: e.observed,
       lift: e.lift,
       npmi: e.npmi,
     });
