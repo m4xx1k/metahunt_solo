@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-shot dataset build: lab database → committed artifact.
 #
-#   pnpm --filter @metahunt/lab lab:data          # → src/data/graph.json
+#   pnpm --filter @metahunt/lab lab:data          # → src/data/graph.json + src/data/stacks.json
 #   pnpm --filter @metahunt/lab lab:data out.json
 #
 # This is the only thing in the lab that touches a database, and it runs when a
@@ -43,4 +43,14 @@ node -e 'const fs = require("node:fs");
 
 mkdir -p "$(dirname "$OUT")"
 mv "$tmp" "$OUT"
-step "done → $OUT"
+
+step "07 — stacks: role families and anchored stacks"
+"$PSQL" -f "$HERE/07-stacks.sql" >/dev/null
+
+step "08 — emit stacks artifact"
+STACKS="$(dirname "$OUT")/stacks.json"
+tmp="$(mktemp)"
+"$PSQL" -tAf "$HERE/08-export-stacks.sql" > "$tmp"
+node "$HERE/stacks-check.mjs" "$tmp"
+mv "$tmp" "$STACKS"
+step "done → $OUT, $STACKS"

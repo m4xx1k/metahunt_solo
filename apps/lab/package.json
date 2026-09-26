@@ -8,7 +8,8 @@
     "lab:build": "tsc -b && vite build",
     "lab:check": "oxlint",
     "lab:data": "bash pipeline/build.sh",
-    "lab:relations": "node pipeline/relations-check.mjs"
+    "lab:relations": "node pipeline/relations-check.mjs",
+    "lab:stacks": "node pipeline/stacks-check.mjs"
   },
   "dependencies": {
     "@react-sigma/core": "^5.0.6",
