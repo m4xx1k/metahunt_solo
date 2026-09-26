@@ -192,4 +192,33 @@ Graph on this page, search, per-seniority cuts, editing thresholds, anything in
 
 ## Notes for the owner
 
-(agent writes here)
+### Implementation Summary
+- **Separate Entry Point**: Created [stacks.html](file:///home/maxxik/solo/mh-lab-anyof/apps/lab/stacks.html) with multi-page Vite rollup configuration (`index.html` and `stacks.html`). The stacks page bundle is independent (`dist/assets/stacks-*.js`, 284 kB raw / 101 kB gzip).
+- **Skill Icons & Lettermarks**: [SkillIcon.tsx](file:///home/maxxik/solo/mh-lab-anyof/apps/lab/src/stacks/SkillIcon.tsx) maps 114 skills to official brand SVGs from `simple-icons`. For skills without icons (e.g. general practices or removed marks), an inline lettermark fallback is computed with luminance-aware contrast adaptation.
+- **Catalog View**: Displays all 11 families sorted by positions descending, with Product engineering leading at 1,338 positions. Each family card shows family name, position count, Lucide family icon, top 5 skill chips, sub-stack listing, and thin cohort badges where applicable.
+- **Stack Detail View**:
+  - Direct navigation via hash routing (`#/java`, `#/uav`, etc.) with browser history back/forward support.
+  - Sibling pill navigation tabs for stacks within the same family.
+  - Clear layer breakdown: Anchor, Core, Boosters, Pick one (forks with collapsible market-wide forks), Also asks (bridge skills linking to sibling stacks), Everywhere (muted common skills row), and footer showing roles & anchors.
+  - Hover tooltips on all skill chips showing `<share>% of positions · ×<lift> vs market`.
+- **Bidirectional Navigation**: Added `Stacks →` link in the main Lab header ([App.tsx](file:///home/maxxik/solo/mh-lab-anyof/apps/lab/src/App.tsx)) and `Lab →` back link in the Stacks header ([main.tsx](file:///home/maxxik/solo/mh-lab-anyof/apps/lab/src/stacks/main.tsx)).
+
+### Acceptance Checklist
+- [x] `#/` shows 11 cards; Product engineering is the biggest (1,338 positions); responsive grid with no horizontal scroll.
+- [x] `#/java`: Core has Spring, REST-API, Microservices, PostgreSQL; Boosters has Kafka, RabbitMQ, Hibernate, etc.; Pick one local forks are `C# | Go` and `Oracle | PostgreSQL`, while AWS/Azure sit under Market-wide details.
+- [x] `#/uav`: Anchors ArduPilot, Betaflight, MAVLink, UAV, PX4; Boosters has Soldering, Mission Planner, PID, ELRS; Pick one has ArduPilot | PX4.
+- [x] `#/android`: Shows the thin badge; `Also asks` lists Swift (which links directly to `#/ios`), Flutter, React Native.
+- [x] `#/analytics`: Pick one leads with `Power BI | Tableau` at 96% "or".
+- [x] Dark mode: Lucide icons and Simple Icons SVGs adapt fill/currentColor with luminance checks; progress bars and cards use CSS variables from `index.css`.
+- [x] Reloading `#/php` lands on PHP; browser back returns cleanly to catalog.
+
+### Verification Results
+- `pnpm --filter @metahunt/lab lab:build`: Passed (dist contains `index.html`, `stacks.html`, separate js/css chunks).
+- `pnpm --filter @metahunt/lab lab:check`: Passed with 0 warnings and 0 errors across 29 files.
+- `pnpm --filter @metahunt/lab lab:stacks`: Passed (31 stacks · 11 families · coverage 96.5% · thin: android, ios, cross, business, gamedev).
+
+### Future Ideas & Out of Scope Suggestions
+1. **Search & Quick Jump**: A client-side `cmd+k` or search input in the catalog to filter by skill or stack name.
+2. **Seniority Cuts**: Segmenting layers and forks by Junior / Middle / Senior / Lead requirements (e.g. architecture & patterns boosting at Senior+).
+3. **Cross-Stack Diffing**: An interactive comparison view allowing candidates or recruiters to select two stacks (e.g. `Java` vs `Go` or `iOS` vs `Android`) and see overlapping vs distinguishing requirements.
+4. **Integration into `apps/web`**: Once proven in Lab, the Stacks data model can serve candidate roadmap previews or vacancy matching features in the main product.
