@@ -33,12 +33,20 @@ export default function App() {
     <div className="lab-shell">
       <main className="relative mx-auto max-w-[1440px] px-5 pb-24">
         <header className="lab-hero mt-5 border border-rule px-5 py-6 sm:px-8 sm:py-8">
-          <div className="relative max-w-3xl">
-            <p className="font-mono text-[0.68rem] tracking-[0.18em] text-signal">METAHUNT RESEARCH LAB · 01</p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">What skills travel together?</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-2 sm:text-base">
-              Explore the patterns in real job requirements. Select any skill to see the evidence around it — not a course plan, not a prediction.
-            </p>
+          <div className="relative flex items-start justify-between gap-4">
+            <div className="max-w-3xl">
+              <p className="font-mono text-[0.68rem] tracking-[0.18em] text-signal">METAHUNT RESEARCH LAB · 01</p>
+              <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">What skills travel together?</h1>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-2 sm:text-base">
+                Explore the patterns in real job requirements. Select any skill to see the evidence around it — not a course plan, not a prediction.
+              </p>
+            </div>
+            <a
+              href="stacks.html"
+              className="font-mono text-xs text-signal hover:underline shrink-0"
+            >
+              Stacks →
+            </a>
           </div>
           <dl className="relative mt-7 flex flex-wrap gap-x-7 gap-y-3 border-t border-rule pt-4 font-mono text-[0.68rem] text-ink-3">
             <Metric value={fmt(graph.provenance.nPositions)} label="positions" />
