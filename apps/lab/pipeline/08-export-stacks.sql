@@ -56,7 +56,8 @@ skill_rows AS (
 ),
 fork_candidates AS (
   SELECT f.*, na.canonical_name AS a_name, nb.canonical_name AS b_name,
-         f.substitute_positions::float8 / f.pair_positions AS rate
+         f.substitute_positions::float8 / f.pair_positions AS rate,
+         sa.share AS a_share, sb.share AS b_share
   FROM metalab_stack_fork f
   JOIN nodes na ON na.id = f.a_id
   JOIN nodes nb ON nb.id = f.b_id
@@ -76,6 +77,7 @@ fork_rows AS (
          jsonb_agg(jsonb_build_object(
            'a', fc.a_name, 'b', fc.b_name, 'pairs', fc.pair_positions,
            'or', fc.substitute_positions, 'rate', round(fc.rate::numeric, 3),
+           'aShare', round(fc.a_share::numeric, 3), 'bShare', round(fc.b_share::numeric, 3),
            'marketWide', m.a_id IS NOT NULL
          ) ORDER BY m.a_id IS NOT NULL, fc.substitute_positions DESC) AS v
   FROM fork_candidates fc

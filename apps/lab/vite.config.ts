@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL("index.html", import.meta.url)),
         stacks: fileURLToPath(new URL("stacks.html", import.meta.url)),
+        stacksV2: fileURLToPath(new URL("stacks-v2.html", import.meta.url)),
       },
     },
   },

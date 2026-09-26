@@ -15,6 +15,8 @@ export type Fork = {
   pairs: number;
   or: number;
   rate: number;
+  aShare?: number;
+  bShare?: number;
   marketWide: boolean;
 };
 

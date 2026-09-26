@@ -11,24 +11,118 @@
           "or": 16,
           "rate": 0.941,
           "pairs": 17,
+          "aShare": 0.053,
+          "bShare": 0.058,
           "marketWide": false
         },
-        { "a": "Node.js", "b": ".NET", "or": 9, "rate": 0.818, "pairs": 11, "marketWide": false },
-        { "a": "C++", "b": "Go", "or": 6, "rate": 0.75, "pairs": 8, "marketWide": false },
-        { "a": "Next.js", "b": "Vue.js", "or": 6, "rate": 0.6, "pairs": 10, "marketWide": false },
-        { "a": ".NET", "b": "Java", "or": 5, "rate": 0.714, "pairs": 7, "marketWide": false },
-        { "a": "C#", "b": "Go", "or": 4, "rate": 0.667, "pairs": 6, "marketWide": false },
-        { "a": "C++", "b": "Java", "or": 4, "rate": 0.8, "pairs": 5, "marketWide": false },
-        { "a": "C#", "b": "C++", "or": 4, "rate": 0.571, "pairs": 7, "marketWide": false },
-        { "a": "PHP", "b": "Python", "or": 4, "rate": 0.667, "pairs": 6, "marketWide": false },
-        { "a": "Next.js", "b": "Angular", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
-        { "a": ".NET", "b": "Go", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
+        {
+          "a": "Node.js",
+          "b": ".NET",
+          "or": 9,
+          "rate": 0.818,
+          "pairs": 11,
+          "aShare": 0.209,
+          "bShare": 0.124,
+          "marketWide": false
+        },
+        {
+          "a": "C++",
+          "b": "Go",
+          "or": 6,
+          "rate": 0.75,
+          "pairs": 8,
+          "aShare": 0.055,
+          "bShare": 0.067,
+          "marketWide": false
+        },
+        {
+          "a": "Next.js",
+          "b": "Vue.js",
+          "or": 6,
+          "rate": 0.6,
+          "pairs": 10,
+          "aShare": 0.096,
+          "bShare": 0.053,
+          "marketWide": false
+        },
+        {
+          "a": ".NET",
+          "b": "Java",
+          "or": 5,
+          "rate": 0.714,
+          "pairs": 7,
+          "aShare": 0.124,
+          "bShare": 0.116,
+          "marketWide": false
+        },
+        {
+          "a": "C#",
+          "b": "Go",
+          "or": 4,
+          "rate": 0.667,
+          "pairs": 6,
+          "aShare": 0.111,
+          "bShare": 0.067,
+          "marketWide": false
+        },
+        {
+          "a": "C++",
+          "b": "Java",
+          "or": 4,
+          "rate": 0.8,
+          "pairs": 5,
+          "aShare": 0.055,
+          "bShare": 0.116,
+          "marketWide": false
+        },
+        {
+          "a": "C#",
+          "b": "C++",
+          "or": 4,
+          "rate": 0.571,
+          "pairs": 7,
+          "aShare": 0.111,
+          "bShare": 0.055,
+          "marketWide": false
+        },
+        {
+          "a": "PHP",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.667,
+          "pairs": 6,
+          "aShare": 0.109,
+          "bShare": 0.228,
+          "marketWide": false
+        },
+        {
+          "a": "Next.js",
+          "b": "Angular",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.096,
+          "bShare": 0.058,
+          "marketWide": false
+        },
+        {
+          "a": ".NET",
+          "b": "Go",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.124,
+          "bShare": 0.067,
+          "marketWide": false
+        },
         {
           "a": "PostgreSQL",
           "b": "MySQL",
           "or": 68,
           "rate": 0.81,
           "pairs": 84,
+          "aShare": 0.323,
+          "bShare": 0.115,
           "marketWide": true
         },
         {
@@ -37,33 +131,120 @@
           "or": 50,
           "rate": 0.926,
           "pairs": 54,
+          "aShare": 0.16,
+          "bShare": 0.058,
           "marketWide": true
         },
-        { "a": "Kafka", "b": "RabbitMQ", "or": 44, "rate": 0.815, "pairs": 54, "marketWide": true },
+        {
+          "a": "Kafka",
+          "b": "RabbitMQ",
+          "or": 44,
+          "rate": 0.815,
+          "pairs": 54,
+          "aShare": 0.081,
+          "bShare": 0.078,
+          "marketWide": true
+        },
         {
           "a": "Claude Code",
           "b": "Cursor",
           "or": 43,
           "rate": 0.606,
           "pairs": 71,
+          "aShare": 0.103,
+          "bShare": 0.06,
           "marketWide": true
         },
-        { "a": "AWS", "b": "Azure", "or": 42, "rate": 0.955, "pairs": 44, "marketWide": true },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 42,
+          "rate": 0.955,
+          "pairs": 44,
+          "aShare": 0.16,
+          "bShare": 0.065,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 34,
           "rate": 0.971,
           "pairs": 35,
+          "aShare": 0.065,
+          "bShare": 0.058,
           "marketWide": true
         },
-        { "a": "Vue.js", "b": "React", "or": 32, "rate": 0.97, "pairs": 33, "marketWide": true },
-        { "a": "Angular", "b": "React", "or": 25, "rate": 0.862, "pairs": 29, "marketWide": true },
-        { "a": "Go", "b": "Python", "or": 11, "rate": 0.55, "pairs": 20, "marketWide": true },
-        { "a": "Java", "b": "Go", "or": 11, "rate": 0.846, "pairs": 13, "marketWide": true },
-        { "a": "Node.js", "b": "Java", "or": 8, "rate": 0.5, "pairs": 16, "marketWide": true },
-        { "a": "C#", "b": "Java", "or": 8, "rate": 1.0, "pairs": 8, "marketWide": true },
-        { "a": "Node.js", "b": "Go", "or": 7, "rate": 0.636, "pairs": 11, "marketWide": true }
+        {
+          "a": "Vue.js",
+          "b": "React",
+          "or": 32,
+          "rate": 0.97,
+          "pairs": 33,
+          "aShare": 0.053,
+          "bShare": 0.312,
+          "marketWide": true
+        },
+        {
+          "a": "Angular",
+          "b": "React",
+          "or": 25,
+          "rate": 0.862,
+          "pairs": 29,
+          "aShare": 0.058,
+          "bShare": 0.312,
+          "marketWide": true
+        },
+        {
+          "a": "Go",
+          "b": "Python",
+          "or": 11,
+          "rate": 0.55,
+          "pairs": 20,
+          "aShare": 0.067,
+          "bShare": 0.228,
+          "marketWide": true
+        },
+        {
+          "a": "Java",
+          "b": "Go",
+          "or": 11,
+          "rate": 0.846,
+          "pairs": 13,
+          "aShare": 0.116,
+          "bShare": 0.067,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Java",
+          "or": 8,
+          "rate": 0.5,
+          "pairs": 16,
+          "aShare": 0.209,
+          "bShare": 0.116,
+          "marketWide": true
+        },
+        {
+          "a": "C#",
+          "b": "Java",
+          "or": 8,
+          "rate": 1.0,
+          "pairs": 8,
+          "aShare": 0.111,
+          "bShare": 0.116,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Go",
+          "or": 7,
+          "rate": 0.636,
+          "pairs": 11,
+          "aShare": 0.209,
+          "bShare": 0.067,
+          "marketWide": true
+        }
       ],
       "roles": [
         "Backend Engineer",
@@ -203,17 +384,64 @@
       "name": "Java",
       "thin": false,
       "forks": [
-        { "a": "C#", "b": "Go", "or": 4, "rate": 0.8, "pairs": 5, "marketWide": false },
-        { "a": "Oracle", "b": "PostgreSQL", "or": 3, "rate": 0.5, "pairs": 6, "marketWide": false },
-        { "a": "AWS", "b": "Google Cloud", "or": 14, "rate": 1.0, "pairs": 14, "marketWide": true },
-        { "a": "Kafka", "b": "RabbitMQ", "or": 13, "rate": 0.867, "pairs": 15, "marketWide": true },
-        { "a": "AWS", "b": "Azure", "or": 12, "rate": 1.0, "pairs": 12, "marketWide": true },
+        {
+          "a": "C#",
+          "b": "Go",
+          "or": 4,
+          "rate": 0.8,
+          "pairs": 5,
+          "aShare": 0.052,
+          "bShare": 0.084,
+          "marketWide": false
+        },
+        {
+          "a": "Oracle",
+          "b": "PostgreSQL",
+          "or": 3,
+          "rate": 0.5,
+          "pairs": 6,
+          "aShare": 0.065,
+          "bShare": 0.387,
+          "marketWide": false
+        },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 14,
+          "rate": 1.0,
+          "pairs": 14,
+          "aShare": 0.265,
+          "bShare": 0.09,
+          "marketWide": true
+        },
+        {
+          "a": "Kafka",
+          "b": "RabbitMQ",
+          "or": 13,
+          "rate": 0.867,
+          "pairs": 15,
+          "aShare": 0.29,
+          "bShare": 0.129,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 12,
+          "rate": 1.0,
+          "pairs": 12,
+          "aShare": 0.265,
+          "bShare": 0.116,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 12,
           "rate": 1.0,
           "pairs": 12,
+          "aShare": 0.116,
+          "bShare": 0.09,
           "marketWide": true
         },
         {
@@ -222,20 +450,78 @@
           "or": 11,
           "rate": 0.917,
           "pairs": 12,
+          "aShare": 0.387,
+          "bShare": 0.148,
           "marketWide": true
         },
-        { "a": "Java", "b": "Go", "or": 11, "rate": 0.846, "pairs": 13, "marketWide": true },
-        { "a": "C#", "b": "Java", "or": 8, "rate": 1.0, "pairs": 8, "marketWide": true },
-        { "a": "Node.js", "b": "Java", "or": 8, "rate": 0.5, "pairs": 16, "marketWide": true },
-        { "a": "Node.js", "b": "Go", "or": 5, "rate": 0.714, "pairs": 7, "marketWide": true },
-        { "a": "Angular", "b": "React", "or": 4, "rate": 1.0, "pairs": 4, "marketWide": true },
-        { "a": "Go", "b": "Python", "or": 4, "rate": 0.571, "pairs": 7, "marketWide": true },
+        {
+          "a": "Java",
+          "b": "Go",
+          "or": 11,
+          "rate": 0.846,
+          "pairs": 13,
+          "aShare": 1.0,
+          "bShare": 0.084,
+          "marketWide": true
+        },
+        {
+          "a": "C#",
+          "b": "Java",
+          "or": 8,
+          "rate": 1.0,
+          "pairs": 8,
+          "aShare": 0.052,
+          "bShare": 1.0,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Java",
+          "or": 8,
+          "rate": 0.5,
+          "pairs": 16,
+          "aShare": 0.103,
+          "bShare": 1.0,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Go",
+          "or": 5,
+          "rate": 0.714,
+          "pairs": 7,
+          "aShare": 0.103,
+          "bShare": 0.084,
+          "marketWide": true
+        },
+        {
+          "a": "Angular",
+          "b": "React",
+          "or": 4,
+          "rate": 1.0,
+          "pairs": 4,
+          "aShare": 0.09,
+          "bShare": 0.2,
+          "marketWide": true
+        },
+        {
+          "a": "Go",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.571,
+          "pairs": 7,
+          "aShare": 0.084,
+          "bShare": 0.142,
+          "marketWide": true
+        },
         {
           "a": "Jenkins",
           "b": "GitLab CI/CD",
           "or": 3,
           "rate": 0.75,
           "pairs": 4,
+          "aShare": 0.052,
+          "bShare": 0.071,
           "marketWide": true
         }
       ],
@@ -484,29 +770,98 @@
           "or": 19,
           "rate": 0.76,
           "pairs": 25,
+          "aShare": 0.284,
+          "bShare": 0.257,
           "marketWide": false
         },
-        { "a": "Node.js", "b": ".NET", "or": 9, "rate": 0.818, "pairs": 11, "marketWide": false },
-        { "a": "Node.js", "b": "Python", "or": 7, "rate": 0.778, "pairs": 9, "marketWide": false },
-        { "a": ".NET", "b": "Java", "or": 5, "rate": 0.714, "pairs": 7, "marketWide": false },
-        { "a": "AWS", "b": "Azure", "or": 17, "rate": 0.944, "pairs": 18, "marketWide": true },
-        { "a": "AWS", "b": "Google Cloud", "or": 9, "rate": 0.9, "pairs": 10, "marketWide": true },
-        { "a": "C#", "b": "Java", "or": 8, "rate": 1.0, "pairs": 8, "marketWide": true },
+        {
+          "a": "Node.js",
+          "b": ".NET",
+          "or": 9,
+          "rate": 0.818,
+          "pairs": 11,
+          "aShare": 0.093,
+          "bShare": 0.902,
+          "marketWide": false
+        },
+        {
+          "a": "Node.js",
+          "b": "Python",
+          "or": 7,
+          "rate": 0.778,
+          "pairs": 9,
+          "aShare": 0.093,
+          "bShare": 0.115,
+          "marketWide": false
+        },
+        {
+          "a": ".NET",
+          "b": "Java",
+          "or": 5,
+          "rate": 0.714,
+          "pairs": 7,
+          "aShare": 0.902,
+          "bShare": 0.077,
+          "marketWide": false
+        },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 17,
+          "rate": 0.944,
+          "pairs": 18,
+          "aShare": 0.158,
+          "bShare": 0.251,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 9,
+          "rate": 0.9,
+          "pairs": 10,
+          "aShare": 0.158,
+          "bShare": 0.06,
+          "marketWide": true
+        },
+        {
+          "a": "C#",
+          "b": "Java",
+          "or": 8,
+          "rate": 1.0,
+          "pairs": 8,
+          "aShare": 0.809,
+          "bShare": 0.077,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 8,
           "rate": 0.889,
           "pairs": 9,
+          "aShare": 0.251,
+          "bShare": 0.06,
           "marketWide": true
         },
-        { "a": "Angular", "b": "React", "or": 8, "rate": 1.0, "pairs": 8, "marketWide": true },
+        {
+          "a": "Angular",
+          "b": "React",
+          "or": 8,
+          "rate": 1.0,
+          "pairs": 8,
+          "aShare": 0.142,
+          "bShare": 0.262,
+          "marketWide": true
+        },
         {
           "a": "GitHub Copilot",
           "b": "Claude Code",
           "or": 7,
           "rate": 0.875,
           "pairs": 8,
+          "aShare": 0.066,
+          "bShare": 0.109,
           "marketWide": true
         },
         {
@@ -515,19 +870,50 @@
           "or": 6,
           "rate": 0.6,
           "pairs": 10,
+          "aShare": 0.109,
+          "bShare": 0.055,
           "marketWide": true
         },
-        { "a": "Node.js", "b": "Java", "or": 5, "rate": 0.556, "pairs": 9, "marketWide": true },
+        {
+          "a": "Node.js",
+          "b": "Java",
+          "or": 5,
+          "rate": 0.556,
+          "pairs": 9,
+          "aShare": 0.093,
+          "bShare": 0.077,
+          "marketWide": true
+        },
         {
           "a": "GitHub Copilot",
           "b": "Cursor",
           "or": 4,
           "rate": 0.8,
           "pairs": 5,
+          "aShare": 0.066,
+          "bShare": 0.055,
           "marketWide": true
         },
-        { "a": "Java", "b": "Python", "or": 4, "rate": 0.571, "pairs": 7, "marketWide": true },
-        { "a": "Kafka", "b": "RabbitMQ", "or": 3, "rate": 0.5, "pairs": 6, "marketWide": true }
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.571,
+          "pairs": 7,
+          "aShare": 0.077,
+          "bShare": 0.115,
+          "marketWide": true
+        },
+        {
+          "a": "Kafka",
+          "b": "RabbitMQ",
+          "or": 3,
+          "rate": 0.5,
+          "pairs": 6,
+          "aShare": 0.06,
+          "bShare": 0.077,
+          "marketWide": true
+        }
       ],
       "roles": ["Backend Engineer", "Full Stack Engineer", "Software Engineer"],
       "family": "product",
@@ -726,6 +1112,8 @@
           "or": 19,
           "rate": 0.95,
           "pairs": 20,
+          "aShare": 0.151,
+          "bShare": 0.276,
           "marketWide": false
         },
         {
@@ -734,16 +1122,38 @@
           "or": 8,
           "rate": 1.0,
           "pairs": 8,
+          "aShare": 0.151,
+          "bShare": 0.066,
           "marketWide": false
         },
-        { "a": "Fastify", "b": "NestJS", "or": 7, "rate": 0.778, "pairs": 9, "marketWide": false },
-        { "a": "Next.js", "b": "Vue.js", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
+        {
+          "a": "Fastify",
+          "b": "NestJS",
+          "or": 7,
+          "rate": 0.778,
+          "pairs": 9,
+          "aShare": 0.066,
+          "bShare": 0.276,
+          "marketWide": false
+        },
+        {
+          "a": "Next.js",
+          "b": "Vue.js",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.202,
+          "bShare": 0.059,
+          "marketWide": false
+        },
         {
           "a": "PostgreSQL",
           "b": "MySQL",
           "or": 23,
           "rate": 0.852,
           "pairs": 27,
+          "aShare": 0.5,
+          "bShare": 0.143,
           "marketWide": true
         },
         {
@@ -752,6 +1162,8 @@
           "or": 23,
           "rate": 0.92,
           "pairs": 25,
+          "aShare": 0.287,
+          "bShare": 0.143,
           "marketWide": true
         },
         {
@@ -760,37 +1172,90 @@
           "or": 16,
           "rate": 0.727,
           "pairs": 22,
+          "aShare": 0.147,
+          "bShare": 0.099,
           "marketWide": true
         },
-        { "a": "AWS", "b": "Azure", "or": 15, "rate": 0.882, "pairs": 17, "marketWide": true },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 15,
+          "rate": 0.882,
+          "pairs": 17,
+          "aShare": 0.287,
+          "bShare": 0.085,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 15,
           "rate": 0.938,
           "pairs": 16,
+          "aShare": 0.085,
+          "bShare": 0.143,
           "marketWide": true
         },
-        { "a": "Kafka", "b": "RabbitMQ", "or": 13, "rate": 0.813, "pairs": 16, "marketWide": true },
+        {
+          "a": "Kafka",
+          "b": "RabbitMQ",
+          "or": 13,
+          "rate": 0.813,
+          "pairs": 16,
+          "aShare": 0.085,
+          "bShare": 0.107,
+          "marketWide": true
+        },
         {
           "a": "GitHub Copilot",
           "b": "Cursor",
           "or": 11,
           "rate": 0.846,
           "pairs": 13,
+          "aShare": 0.051,
+          "bShare": 0.099,
           "marketWide": true
         },
-        { "a": "Vue.js", "b": "React", "or": 11, "rate": 1.0, "pairs": 11, "marketWide": true },
-        { "a": "Node.js", "b": "Java", "or": 8, "rate": 0.5, "pairs": 16, "marketWide": true },
+        {
+          "a": "Vue.js",
+          "b": "React",
+          "or": 11,
+          "rate": 1.0,
+          "pairs": 11,
+          "aShare": 0.059,
+          "bShare": 0.581,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Java",
+          "or": 8,
+          "rate": 0.5,
+          "pairs": 16,
+          "aShare": 1.0,
+          "bShare": 0.059,
+          "marketWide": true
+        },
         {
           "a": "GitHub Copilot",
           "b": "Claude Code",
           "or": 6,
           "rate": 0.667,
           "pairs": 9,
+          "aShare": 0.051,
+          "bShare": 0.147,
           "marketWide": true
         },
-        { "a": "Java", "b": "Python", "or": 4, "rate": 0.571, "pairs": 7, "marketWide": true }
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.571,
+          "pairs": 7,
+          "aShare": 0.059,
+          "bShare": 0.188,
+          "marketWide": true
+        }
       ],
       "roles": ["Backend Engineer", "Full Stack Engineer", "Software Engineer"],
       "family": "product",
@@ -989,17 +1454,48 @@
           "or": 19,
           "rate": 0.679,
           "pairs": 28,
+          "aShare": 0.194,
+          "bShare": 0.276,
           "marketWide": false
         },
-        { "a": "Django", "b": "Flask", "or": 16, "rate": 0.889, "pairs": 18, "marketWide": false },
-        { "a": "FastAPI", "b": "Flask", "or": 15, "rate": 0.938, "pairs": 16, "marketWide": false },
-        { "a": "C++", "b": "Go", "or": 5, "rate": 1.0, "pairs": 5, "marketWide": false },
+        {
+          "a": "Django",
+          "b": "Flask",
+          "or": 16,
+          "rate": 0.889,
+          "pairs": 18,
+          "aShare": 0.194,
+          "bShare": 0.089,
+          "marketWide": false
+        },
+        {
+          "a": "FastAPI",
+          "b": "Flask",
+          "or": 15,
+          "rate": 0.938,
+          "pairs": 16,
+          "aShare": 0.276,
+          "bShare": 0.089,
+          "marketWide": false
+        },
+        {
+          "a": "C++",
+          "b": "Go",
+          "or": 5,
+          "rate": 1.0,
+          "pairs": 5,
+          "aShare": 0.069,
+          "bShare": 0.066,
+          "marketWide": false
+        },
         {
           "a": "AWS",
           "b": "Google Cloud",
           "or": 19,
           "rate": 0.905,
           "pairs": 21,
+          "aShare": 0.224,
+          "bShare": 0.092,
           "marketWide": true
         },
         {
@@ -1008,6 +1504,8 @@
           "or": 14,
           "rate": 0.875,
           "pairs": 16,
+          "aShare": 0.388,
+          "bShare": 0.056,
           "marketWide": true
         },
         {
@@ -1016,13 +1514,60 @@
           "or": 13,
           "rate": 0.929,
           "pairs": 14,
+          "aShare": 0.069,
+          "bShare": 0.092,
           "marketWide": true
         },
-        { "a": "AWS", "b": "Azure", "or": 12, "rate": 0.923, "pairs": 13, "marketWide": true },
-        { "a": "Go", "b": "Python", "or": 11, "rate": 0.55, "pairs": 20, "marketWide": true },
-        { "a": "Node.js", "b": "Go", "or": 6, "rate": 1.0, "pairs": 6, "marketWide": true },
-        { "a": "Java", "b": "Go", "or": 6, "rate": 0.857, "pairs": 7, "marketWide": true },
-        { "a": "Node.js", "b": "Java", "or": 5, "rate": 0.714, "pairs": 7, "marketWide": true }
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 12,
+          "rate": 0.923,
+          "pairs": 13,
+          "aShare": 0.224,
+          "bShare": 0.069,
+          "marketWide": true
+        },
+        {
+          "a": "Go",
+          "b": "Python",
+          "or": 11,
+          "rate": 0.55,
+          "pairs": 20,
+          "aShare": 0.066,
+          "bShare": 1.0,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Go",
+          "or": 6,
+          "rate": 1.0,
+          "pairs": 6,
+          "aShare": 0.168,
+          "bShare": 0.066,
+          "marketWide": true
+        },
+        {
+          "a": "Java",
+          "b": "Go",
+          "or": 6,
+          "rate": 0.857,
+          "pairs": 7,
+          "aShare": 0.072,
+          "bShare": 0.066,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Java",
+          "or": 5,
+          "rate": 0.714,
+          "pairs": 7,
+          "aShare": 0.168,
+          "bShare": 0.072,
+          "marketWide": true
+        }
       ],
       "roles": ["Backend Engineer", "Full Stack Engineer", "Software Engineer"],
       "family": "product",
@@ -1213,16 +1758,38 @@
           "or": 18,
           "rate": 0.783,
           "pairs": 23,
+          "aShare": 0.262,
+          "bShare": 0.476,
           "marketWide": false
         },
-        { "a": "Laravel", "b": "Yii", "or": 4, "rate": 0.667, "pairs": 6, "marketWide": false },
-        { "a": "Symfony", "b": "Yii", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
+        {
+          "a": "Laravel",
+          "b": "Yii",
+          "or": 4,
+          "rate": 0.667,
+          "pairs": 6,
+          "aShare": 0.476,
+          "bShare": 0.069,
+          "marketWide": false
+        },
+        {
+          "a": "Symfony",
+          "b": "Yii",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.262,
+          "bShare": 0.069,
+          "marketWide": false
+        },
         {
           "a": "PostgreSQL",
           "b": "MySQL",
           "or": 17,
           "rate": 0.63,
           "pairs": 27,
+          "aShare": 0.338,
+          "bShare": 0.51,
           "marketWide": true
         },
         {
@@ -1231,6 +1798,8 @@
           "or": 9,
           "rate": 0.9,
           "pairs": 10,
+          "aShare": 0.117,
+          "bShare": 0.076,
           "marketWide": true
         },
         {
@@ -1239,6 +1808,8 @@
           "or": 8,
           "rate": 0.889,
           "pairs": 9,
+          "aShare": 0.069,
+          "bShare": 0.076,
           "marketWide": true
         },
         {
@@ -1247,10 +1818,30 @@
           "or": 7,
           "rate": 0.875,
           "pairs": 8,
+          "aShare": 0.069,
+          "bShare": 0.117,
           "marketWide": true
         },
-        { "a": "Kafka", "b": "RabbitMQ", "or": 7, "rate": 0.778, "pairs": 9, "marketWide": true },
-        { "a": "Vue.js", "b": "React", "or": 5, "rate": 1.0, "pairs": 5, "marketWide": true }
+        {
+          "a": "Kafka",
+          "b": "RabbitMQ",
+          "or": 7,
+          "rate": 0.778,
+          "pairs": 9,
+          "aShare": 0.069,
+          "bShare": 0.228,
+          "marketWide": true
+        },
+        {
+          "a": "Vue.js",
+          "b": "React",
+          "or": 5,
+          "rate": 1.0,
+          "pairs": 5,
+          "aShare": 0.124,
+          "bShare": 0.159,
+          "marketWide": true
+        }
       ],
       "roles": [
         "Backend Engineer",
@@ -1456,22 +2047,166 @@
       "name": "Go",
       "thin": false,
       "forks": [
-        { "a": "C++", "b": "Go", "or": 6, "rate": 0.75, "pairs": 8, "marketWide": false },
-        { "a": "Node.js", "b": "Python", "or": 5, "rate": 0.833, "pairs": 6, "marketWide": false },
-        { "a": "C#", "b": "Go", "or": 4, "rate": 0.667, "pairs": 6, "marketWide": false },
-        { "a": "C++", "b": "Python", "or": 4, "rate": 0.8, "pairs": 5, "marketWide": false },
-        { "a": "Ruby", "b": "Go", "or": 3, "rate": 0.6, "pairs": 5, "marketWide": false },
-        { "a": "Go", "b": "Python", "or": 11, "rate": 0.55, "pairs": 20, "marketWide": true },
-        { "a": "Java", "b": "Go", "or": 11, "rate": 0.846, "pairs": 13, "marketWide": true },
-        { "a": "PostgreSQL", "b": "MySQL", "or": 9, "rate": 1.0, "pairs": 9, "marketWide": true },
-        { "a": "Kafka", "b": "RabbitMQ", "or": 8, "rate": 0.889, "pairs": 9, "marketWide": true },
-        { "a": "AWS", "b": "Google Cloud", "or": 8, "rate": 1.0, "pairs": 8, "marketWide": true },
-        { "a": "Node.js", "b": "Go", "or": 7, "rate": 0.636, "pairs": 11, "marketWide": true },
-        { "a": "C#", "b": "Java", "or": 5, "rate": 1.0, "pairs": 5, "marketWide": true },
-        { "a": "Node.js", "b": "Java", "or": 5, "rate": 0.714, "pairs": 7, "marketWide": true },
-        { "a": "AWS", "b": "Azure", "or": 4, "rate": 1.0, "pairs": 4, "marketWide": true },
-        { "a": "Java", "b": "Python", "or": 4, "rate": 0.571, "pairs": 7, "marketWide": true },
-        { "a": "Azure", "b": "Google Cloud", "or": 4, "rate": 1.0, "pairs": 4, "marketWide": true }
+        {
+          "a": "C++",
+          "b": "Go",
+          "or": 6,
+          "rate": 0.75,
+          "pairs": 8,
+          "aShare": 0.09,
+          "bShare": 1.0,
+          "marketWide": false
+        },
+        {
+          "a": "Node.js",
+          "b": "Python",
+          "or": 5,
+          "rate": 0.833,
+          "pairs": 6,
+          "aShare": 0.124,
+          "bShare": 0.225,
+          "marketWide": false
+        },
+        {
+          "a": "C#",
+          "b": "Go",
+          "or": 4,
+          "rate": 0.667,
+          "pairs": 6,
+          "aShare": 0.067,
+          "bShare": 1.0,
+          "marketWide": false
+        },
+        {
+          "a": "C++",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.8,
+          "pairs": 5,
+          "aShare": 0.09,
+          "bShare": 0.225,
+          "marketWide": false
+        },
+        {
+          "a": "Ruby",
+          "b": "Go",
+          "or": 3,
+          "rate": 0.6,
+          "pairs": 5,
+          "aShare": 0.056,
+          "bShare": 1.0,
+          "marketWide": false
+        },
+        {
+          "a": "Go",
+          "b": "Python",
+          "or": 11,
+          "rate": 0.55,
+          "pairs": 20,
+          "aShare": 1.0,
+          "bShare": 0.225,
+          "marketWide": true
+        },
+        {
+          "a": "Java",
+          "b": "Go",
+          "or": 11,
+          "rate": 0.846,
+          "pairs": 13,
+          "aShare": 0.146,
+          "bShare": 1.0,
+          "marketWide": true
+        },
+        {
+          "a": "PostgreSQL",
+          "b": "MySQL",
+          "or": 9,
+          "rate": 1.0,
+          "pairs": 9,
+          "aShare": 0.36,
+          "bShare": 0.124,
+          "marketWide": true
+        },
+        {
+          "a": "Kafka",
+          "b": "RabbitMQ",
+          "or": 8,
+          "rate": 0.889,
+          "pairs": 9,
+          "aShare": 0.225,
+          "bShare": 0.112,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 8,
+          "rate": 1.0,
+          "pairs": 8,
+          "aShare": 0.191,
+          "bShare": 0.101,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Go",
+          "or": 7,
+          "rate": 0.636,
+          "pairs": 11,
+          "aShare": 0.124,
+          "bShare": 1.0,
+          "marketWide": true
+        },
+        {
+          "a": "C#",
+          "b": "Java",
+          "or": 5,
+          "rate": 1.0,
+          "pairs": 5,
+          "aShare": 0.067,
+          "bShare": 0.146,
+          "marketWide": true
+        },
+        {
+          "a": "Node.js",
+          "b": "Java",
+          "or": 5,
+          "rate": 0.714,
+          "pairs": 7,
+          "aShare": 0.124,
+          "bShare": 0.146,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 4,
+          "rate": 1.0,
+          "pairs": 4,
+          "aShare": 0.191,
+          "bShare": 0.056,
+          "marketWide": true
+        },
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.571,
+          "pairs": 7,
+          "aShare": 0.146,
+          "bShare": 0.225,
+          "marketWide": true
+        },
+        {
+          "a": "Azure",
+          "b": "Google Cloud",
+          "or": 4,
+          "rate": 1.0,
+          "pairs": 4,
+          "aShare": 0.056,
+          "bShare": 0.101,
+          "marketWide": true
+        }
       ],
       "roles": ["Backend Engineer", "Full Stack Engineer", "Software Engineer"],
       "family": "product",
@@ -1673,18 +2408,56 @@
       "name": "Frontend",
       "thin": false,
       "forks": [
-        { "a": "Vite", "b": "Webpack", "or": 5, "rate": 0.556, "pairs": 9, "marketWide": false },
-        { "a": "Redux", "b": "Zustand", "or": 4, "rate": 0.5, "pairs": 8, "marketWide": false },
+        {
+          "a": "Vite",
+          "b": "Webpack",
+          "or": 5,
+          "rate": 0.556,
+          "pairs": 9,
+          "aShare": 0.19,
+          "bShare": 0.116,
+          "marketWide": false
+        },
+        {
+          "a": "Redux",
+          "b": "Zustand",
+          "or": 4,
+          "rate": 0.5,
+          "pairs": 8,
+          "aShare": 0.174,
+          "bShare": 0.116,
+          "marketWide": false
+        },
         {
           "a": "Claude Code",
           "b": "Cursor",
           "or": 5,
           "rate": 0.625,
           "pairs": 8,
+          "aShare": 0.14,
+          "bShare": 0.066,
           "marketWide": true
         },
-        { "a": "Vue.js", "b": "React", "or": 4, "rate": 0.8, "pairs": 5, "marketWide": true },
-        { "a": "Angular", "b": "React", "or": 3, "rate": 0.5, "pairs": 6, "marketWide": true }
+        {
+          "a": "Vue.js",
+          "b": "React",
+          "or": 4,
+          "rate": 0.8,
+          "pairs": 5,
+          "aShare": 0.132,
+          "bShare": 0.678,
+          "marketWide": true
+        },
+        {
+          "a": "Angular",
+          "b": "React",
+          "or": 3,
+          "rate": 0.5,
+          "pairs": 6,
+          "aShare": 0.132,
+          "bShare": 0.678,
+          "marketWide": true
+        }
       ],
       "roles": ["Frontend Engineer"],
       "family": "product",
@@ -1857,6 +2630,8 @@
           "or": 16,
           "rate": 0.552,
           "pairs": 29,
+          "aShare": 0.404,
+          "bShare": 0.264,
           "marketWide": false
         },
         {
@@ -1865,6 +2640,8 @@
           "or": 14,
           "rate": 0.933,
           "pairs": 15,
+          "aShare": 0.074,
+          "bShare": 0.137,
           "marketWide": false
         },
         {
@@ -1873,20 +2650,78 @@
           "or": 12,
           "rate": 0.923,
           "pairs": 13,
+          "aShare": 0.111,
+          "bShare": 0.121,
           "marketWide": false
         },
-        { "a": "Node.js", "b": ".NET", "or": 7, "rate": 0.778, "pairs": 9, "marketWide": false },
-        { "a": "Next.js", "b": "Vue.js", "or": 6, "rate": 0.75, "pairs": 8, "marketWide": false },
-        { "a": ".NET", "b": "Python", "or": 4, "rate": 0.5, "pairs": 8, "marketWide": false },
-        { "a": ".NET", "b": "Java", "or": 4, "rate": 0.8, "pairs": 5, "marketWide": false },
-        { "a": "MongoDB", "b": "MySQL", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
-        { "a": "Vue.js", "b": "React", "or": 24, "rate": 1.0, "pairs": 24, "marketWide": true },
+        {
+          "a": "Node.js",
+          "b": ".NET",
+          "or": 7,
+          "rate": 0.778,
+          "pairs": 9,
+          "aShare": 0.404,
+          "bShare": 0.156,
+          "marketWide": false
+        },
+        {
+          "a": "Next.js",
+          "b": "Vue.js",
+          "or": 6,
+          "rate": 0.75,
+          "pairs": 8,
+          "aShare": 0.232,
+          "bShare": 0.111,
+          "marketWide": false
+        },
+        {
+          "a": ".NET",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.5,
+          "pairs": 8,
+          "aShare": 0.156,
+          "bShare": 0.264,
+          "marketWide": false
+        },
+        {
+          "a": ".NET",
+          "b": "Java",
+          "or": 4,
+          "rate": 0.8,
+          "pairs": 5,
+          "aShare": 0.156,
+          "bShare": 0.087,
+          "marketWide": false
+        },
+        {
+          "a": "MongoDB",
+          "b": "MySQL",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.098,
+          "bShare": 0.106,
+          "marketWide": false
+        },
+        {
+          "a": "Vue.js",
+          "b": "React",
+          "or": 24,
+          "rate": 1.0,
+          "pairs": 24,
+          "aShare": 0.111,
+          "bShare": 0.689,
+          "marketWide": true
+        },
         {
           "a": "Claude Code",
           "b": "Cursor",
           "or": 22,
           "rate": 0.733,
           "pairs": 30,
+          "aShare": 0.142,
+          "bShare": 0.095,
           "marketWide": true
         },
         {
@@ -1895,25 +2730,58 @@
           "or": 18,
           "rate": 0.947,
           "pairs": 19,
+          "aShare": 0.195,
+          "bShare": 0.079,
           "marketWide": true
         },
-        { "a": "PostgreSQL", "b": "MySQL", "or": 16, "rate": 1.0, "pairs": 16, "marketWide": true },
+        {
+          "a": "PostgreSQL",
+          "b": "MySQL",
+          "or": 16,
+          "rate": 1.0,
+          "pairs": 16,
+          "aShare": 0.393,
+          "bShare": 0.106,
+          "marketWide": true
+        },
         {
           "a": "GitHub Copilot",
           "b": "Cursor",
           "or": 16,
           "rate": 0.8,
           "pairs": 20,
+          "aShare": 0.066,
+          "bShare": 0.095,
           "marketWide": true
         },
-        { "a": "Angular", "b": "React", "or": 16, "rate": 1.0, "pairs": 16, "marketWide": true },
-        { "a": "AWS", "b": "Azure", "or": 15, "rate": 0.882, "pairs": 17, "marketWide": true },
+        {
+          "a": "Angular",
+          "b": "React",
+          "or": 16,
+          "rate": 1.0,
+          "pairs": 16,
+          "aShare": 0.121,
+          "bShare": 0.689,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 15,
+          "rate": 0.882,
+          "pairs": 17,
+          "aShare": 0.195,
+          "bShare": 0.087,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 14,
           "rate": 0.933,
           "pairs": 15,
+          "aShare": 0.087,
+          "bShare": 0.079,
           "marketWide": true
         },
         {
@@ -1922,10 +2790,30 @@
           "or": 12,
           "rate": 0.706,
           "pairs": 17,
+          "aShare": 0.066,
+          "bShare": 0.142,
           "marketWide": true
         },
-        { "a": "Node.js", "b": "Java", "or": 6, "rate": 0.6, "pairs": 10, "marketWide": true },
-        { "a": "Java", "b": "Python", "or": 3, "rate": 0.6, "pairs": 5, "marketWide": true }
+        {
+          "a": "Node.js",
+          "b": "Java",
+          "or": 6,
+          "rate": 0.6,
+          "pairs": 10,
+          "aShare": 0.404,
+          "bShare": 0.087,
+          "marketWide": true
+        },
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 3,
+          "rate": 0.6,
+          "pairs": 5,
+          "aShare": 0.087,
+          "bShare": 0.264,
+          "marketWide": true
+        }
       ],
       "roles": ["Full Stack Engineer"],
       "family": "product",
@@ -2116,14 +3004,34 @@
       "name": "Mobile",
       "thin": false,
       "forks": [
-        { "a": "Hilt", "b": "Dagger 2", "or": 5, "rate": 1.0, "pairs": 5, "marketWide": false },
-        { "a": "Koin", "b": "Hilt", "or": 4, "rate": 1.0, "pairs": 4, "marketWide": false },
+        {
+          "a": "Hilt",
+          "b": "Dagger 2",
+          "or": 5,
+          "rate": 1.0,
+          "pairs": 5,
+          "aShare": 0.087,
+          "bShare": 0.078,
+          "marketWide": false
+        },
+        {
+          "a": "Koin",
+          "b": "Hilt",
+          "or": 4,
+          "rate": 1.0,
+          "pairs": 4,
+          "aShare": 0.068,
+          "bShare": 0.087,
+          "marketWide": false
+        },
         {
           "a": "Claude Code",
           "b": "Cursor",
           "or": 6,
           "rate": 0.857,
           "pairs": 7,
+          "aShare": 0.087,
+          "bShare": 0.078,
           "marketWide": true
         },
         {
@@ -2132,6 +3040,8 @@
           "or": 5,
           "rate": 1.0,
           "pairs": 5,
+          "aShare": 0.058,
+          "bShare": 0.087,
           "marketWide": true
         },
         {
@@ -2140,6 +3050,8 @@
           "or": 3,
           "rate": 0.75,
           "pairs": 4,
+          "aShare": 0.058,
+          "bShare": 0.078,
           "marketWide": true
         }
       ],
@@ -2337,8 +3249,26 @@
       "name": "Android",
       "thin": true,
       "forks": [
-        { "a": "Hilt", "b": "Dagger 2", "or": 5, "rate": 1.0, "pairs": 5, "marketWide": false },
-        { "a": "Koin", "b": "Hilt", "or": 4, "rate": 1.0, "pairs": 4, "marketWide": false }
+        {
+          "a": "Hilt",
+          "b": "Dagger 2",
+          "or": 5,
+          "rate": 1.0,
+          "pairs": 5,
+          "aShare": 0.2,
+          "bShare": 0.178,
+          "marketWide": false
+        },
+        {
+          "a": "Koin",
+          "b": "Hilt",
+          "or": 4,
+          "rate": 1.0,
+          "pairs": 4,
+          "aShare": 0.156,
+          "bShare": 0.2,
+          "marketWide": false
+        }
       ],
       "roles": [
         "Android Engineer",
@@ -2700,9 +3630,36 @@
       "name": "Cross-platform",
       "thin": true,
       "forks": [
-        { "a": "Kotlin", "b": "Swift", "or": 5, "rate": 0.714, "pairs": 7, "marketWide": false },
-        { "a": "Bloc", "b": "Riverpod", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
-        { "a": "Claude Code", "b": "Cursor", "or": 4, "rate": 0.8, "pairs": 5, "marketWide": true }
+        {
+          "a": "Kotlin",
+          "b": "Swift",
+          "or": 5,
+          "rate": 0.714,
+          "pairs": 7,
+          "aShare": 0.182,
+          "bShare": 0.159,
+          "marketWide": false
+        },
+        {
+          "a": "Bloc",
+          "b": "Riverpod",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.205,
+          "bShare": 0.091,
+          "marketWide": false
+        },
+        {
+          "a": "Claude Code",
+          "b": "Cursor",
+          "or": 4,
+          "rate": 0.8,
+          "pairs": 5,
+          "aShare": 0.114,
+          "bShare": 0.136,
+          "marketWide": true
+        }
       ],
       "roles": [
         "Android Engineer",
@@ -2914,6 +3871,8 @@
           "or": 28,
           "rate": 0.933,
           "pairs": 30,
+          "aShare": 0.07,
+          "bShare": 0.195,
           "marketWide": false
         },
         {
@@ -2922,6 +3881,8 @@
           "or": 23,
           "rate": 0.793,
           "pairs": 29,
+          "aShare": 0.195,
+          "bShare": 0.085,
           "marketWide": false
         },
         {
@@ -2930,6 +3891,8 @@
           "or": 21,
           "rate": 0.553,
           "pairs": 38,
+          "aShare": 0.112,
+          "bShare": 0.114,
           "marketWide": false
         },
         {
@@ -2938,6 +3901,8 @@
           "or": 17,
           "rate": 0.895,
           "pairs": 19,
+          "aShare": 0.07,
+          "bShare": 0.085,
           "marketWide": false
         },
         {
@@ -2946,6 +3911,8 @@
           "or": 17,
           "rate": 0.895,
           "pairs": 19,
+          "aShare": 0.068,
+          "bShare": 0.072,
           "marketWide": false
         },
         {
@@ -2954,6 +3921,8 @@
           "or": 14,
           "rate": 0.933,
           "pairs": 15,
+          "aShare": 0.068,
+          "bShare": 0.06,
           "marketWide": false
         },
         {
@@ -2962,6 +3931,8 @@
           "or": 12,
           "rate": 0.545,
           "pairs": 22,
+          "aShare": 0.112,
+          "bShare": 0.153,
           "marketWide": false
         },
         {
@@ -2970,15 +3941,28 @@
           "or": 10,
           "rate": 0.769,
           "pairs": 13,
+          "aShare": 0.112,
+          "bShare": 0.083,
           "marketWide": false
         },
-        { "a": "JavaScript", "b": "Java", "or": 8, "rate": 0.8, "pairs": 10, "marketWide": false },
+        {
+          "a": "JavaScript",
+          "b": "Java",
+          "or": 8,
+          "rate": 0.8,
+          "pairs": 10,
+          "aShare": 0.114,
+          "bShare": 0.083,
+          "marketWide": false
+        },
         {
           "a": "Jenkins",
           "b": "GitLab CI/CD",
           "or": 18,
           "rate": 0.947,
           "pairs": 19,
+          "aShare": 0.072,
+          "bShare": 0.06,
           "marketWide": true
         },
         {
@@ -2987,9 +3971,20 @@
           "or": 12,
           "rate": 0.545,
           "pairs": 22,
+          "aShare": 0.114,
+          "bShare": 0.153,
           "marketWide": true
         },
-        { "a": "Java", "b": "Python", "or": 10, "rate": 0.909, "pairs": 11, "marketWide": true }
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 10,
+          "rate": 0.909,
+          "pairs": 11,
+          "aShare": 0.083,
+          "bShare": 0.153,
+          "marketWide": true
+        }
       ],
       "roles": ["QA Engineer", "Manual QA Engineer", "Automation QA Engineer", "QA Team Lead"],
       "family": "qa",
@@ -3347,6 +4342,8 @@
           "or": 17,
           "rate": 1.0,
           "pairs": 17,
+          "aShare": 0.139,
+          "bShare": 0.458,
           "marketWide": false
         },
         {
@@ -3355,6 +4352,8 @@
           "or": 15,
           "rate": 0.517,
           "pairs": 29,
+          "aShare": 0.264,
+          "bShare": 0.278,
           "marketWide": false
         },
         {
@@ -3363,6 +4362,8 @@
           "or": 13,
           "rate": 0.765,
           "pairs": 17,
+          "aShare": 0.458,
+          "bShare": 0.188,
           "marketWide": false
         },
         {
@@ -3371,6 +4372,8 @@
           "or": 11,
           "rate": 0.917,
           "pairs": 12,
+          "aShare": 0.146,
+          "bShare": 0.139,
           "marketWide": false
         },
         {
@@ -3379,33 +4382,68 @@
           "or": 10,
           "rate": 0.909,
           "pairs": 11,
+          "aShare": 0.146,
+          "bShare": 0.139,
           "marketWide": false
         },
-        { "a": "TypeScript", "b": "Java", "or": 8, "rate": 0.8, "pairs": 10, "marketWide": false },
+        {
+          "a": "TypeScript",
+          "b": "Java",
+          "or": 8,
+          "rate": 0.8,
+          "pairs": 10,
+          "aShare": 0.264,
+          "bShare": 0.243,
+          "marketWide": false
+        },
         {
           "a": "TypeScript",
           "b": "Python",
           "or": 8,
           "rate": 0.571,
           "pairs": 14,
+          "aShare": 0.264,
+          "bShare": 0.368,
           "marketWide": false
         },
-        { "a": "JavaScript", "b": "Java", "or": 7, "rate": 0.875, "pairs": 8, "marketWide": false },
+        {
+          "a": "JavaScript",
+          "b": "Java",
+          "or": 7,
+          "rate": 0.875,
+          "pairs": 8,
+          "aShare": 0.278,
+          "bShare": 0.243,
+          "marketWide": false
+        },
         {
           "a": "Cypress",
           "b": "Selenium",
           "or": 7,
           "rate": 0.875,
           "pairs": 8,
+          "aShare": 0.139,
+          "bShare": 0.188,
           "marketWide": false
         },
-        { "a": "TestNG", "b": "JUnit", "or": 3, "rate": 0.6, "pairs": 5, "marketWide": false },
+        {
+          "a": "TestNG",
+          "b": "JUnit",
+          "or": 3,
+          "rate": 0.6,
+          "pairs": 5,
+          "aShare": 0.056,
+          "bShare": 0.063,
+          "marketWide": false
+        },
         {
           "a": "Jenkins",
           "b": "GitLab CI/CD",
           "or": 12,
           "rate": 0.923,
           "pairs": 13,
+          "aShare": 0.139,
+          "bShare": 0.139,
           "marketWide": true
         },
         {
@@ -3414,15 +4452,28 @@
           "or": 8,
           "rate": 0.571,
           "pairs": 14,
+          "aShare": 0.278,
+          "bShare": 0.368,
           "marketWide": true
         },
-        { "a": "Java", "b": "Python", "or": 8, "rate": 0.889, "pairs": 9, "marketWide": true },
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 8,
+          "rate": 0.889,
+          "pairs": 9,
+          "aShare": 0.243,
+          "bShare": 0.368,
+          "marketWide": true
+        },
         {
           "a": "Claude Code",
           "b": "Cursor",
           "or": 7,
           "rate": 0.875,
           "pairs": 8,
+          "aShare": 0.09,
+          "bShare": 0.056,
           "marketWide": true
         },
         {
@@ -3431,6 +4482,8 @@
           "or": 4,
           "rate": 0.571,
           "pairs": 7,
+          "aShare": 0.069,
+          "bShare": 0.09,
           "marketWide": true
         }
       ],
@@ -3611,6 +4664,8 @@
           "or": 24,
           "rate": 0.923,
           "pairs": 26,
+          "aShare": 0.277,
+          "bShare": 0.227,
           "marketWide": false
         },
         {
@@ -3619,15 +4674,28 @@
           "or": 17,
           "rate": 0.708,
           "pairs": 24,
+          "aShare": 0.277,
+          "bShare": 0.193,
           "marketWide": false
         },
-        { "a": "PowerShell", "b": "Bash", "or": 15, "rate": 0.6, "pairs": 25, "marketWide": false },
+        {
+          "a": "PowerShell",
+          "b": "Bash",
+          "or": 15,
+          "rate": 0.6,
+          "pairs": 25,
+          "aShare": 0.125,
+          "bShare": 0.379,
+          "marketWide": false
+        },
         {
           "a": "PowerShell",
           "b": "Python",
           "or": 15,
           "rate": 0.6,
           "pairs": 25,
+          "aShare": 0.125,
+          "bShare": 0.405,
           "marketWide": false
         },
         {
@@ -3636,6 +4704,8 @@
           "or": 13,
           "rate": 0.765,
           "pairs": 17,
+          "aShare": 0.277,
+          "bShare": 0.14,
           "marketWide": false
         },
         {
@@ -3644,6 +4714,8 @@
           "or": 11,
           "rate": 0.846,
           "pairs": 13,
+          "aShare": 0.633,
+          "bShare": 0.061,
           "marketWide": false
         },
         {
@@ -3652,16 +4724,38 @@
           "or": 10,
           "rate": 1.0,
           "pairs": 10,
+          "aShare": 0.14,
+          "bShare": 0.227,
           "marketWide": false
         },
-        { "a": "Go", "b": "Bash", "or": 9, "rate": 0.6, "pairs": 15, "marketWide": false },
-        { "a": "Datadog", "b": "Grafana", "or": 9, "rate": 0.75, "pairs": 12, "marketWide": false },
+        {
+          "a": "Go",
+          "b": "Bash",
+          "or": 9,
+          "rate": 0.6,
+          "pairs": 15,
+          "aShare": 0.102,
+          "bShare": 0.379,
+          "marketWide": false
+        },
+        {
+          "a": "Datadog",
+          "b": "Grafana",
+          "or": 9,
+          "rate": 0.75,
+          "pairs": 12,
+          "aShare": 0.064,
+          "bShare": 0.337,
+          "marketWide": false
+        },
         {
           "a": "Jenkins",
           "b": "Azure DevOps",
           "or": 8,
           "rate": 0.8,
           "pairs": 10,
+          "aShare": 0.193,
+          "bShare": 0.14,
           "marketWide": false
         },
         {
@@ -3670,6 +4764,8 @@
           "or": 6,
           "rate": 0.667,
           "pairs": 9,
+          "aShare": 0.064,
+          "bShare": 0.28,
           "marketWide": false
         },
         {
@@ -3678,6 +4774,8 @@
           "or": 6,
           "rate": 0.6,
           "pairs": 10,
+          "aShare": 0.064,
+          "bShare": 0.405,
           "marketWide": false
         },
         {
@@ -3686,16 +4784,38 @@
           "or": 5,
           "rate": 0.556,
           "pairs": 9,
+          "aShare": 0.061,
+          "bShare": 0.591,
           "marketWide": false
         },
-        { "a": "TypeScript", "b": "Go", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
-        { "a": "AWS", "b": "Azure", "or": 30, "rate": 0.857, "pairs": 35, "marketWide": true },
+        {
+          "a": "TypeScript",
+          "b": "Go",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.064,
+          "bShare": 0.102,
+          "marketWide": false
+        },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 30,
+          "rate": 0.857,
+          "pairs": 35,
+          "aShare": 0.5,
+          "bShare": 0.284,
+          "marketWide": true
+        },
         {
           "a": "Jenkins",
           "b": "GitLab CI/CD",
           "or": 27,
           "rate": 0.931,
           "pairs": 29,
+          "aShare": 0.193,
+          "bShare": 0.227,
           "marketWide": true
         },
         {
@@ -3704,6 +4824,8 @@
           "or": 23,
           "rate": 0.793,
           "pairs": 29,
+          "aShare": 0.5,
+          "bShare": 0.167,
           "marketWide": true
         },
         {
@@ -3712,9 +4834,20 @@
           "or": 20,
           "rate": 0.952,
           "pairs": 21,
+          "aShare": 0.284,
+          "bShare": 0.167,
           "marketWide": true
         },
-        { "a": "Go", "b": "Python", "or": 16, "rate": 0.842, "pairs": 19, "marketWide": true }
+        {
+          "a": "Go",
+          "b": "Python",
+          "or": 16,
+          "rate": 0.842,
+          "pairs": 19,
+          "aShare": 0.102,
+          "bShare": 0.405,
+          "marketWide": true
+        }
       ],
       "roles": ["DevOps Engineer"],
       "family": "devops",
@@ -3909,15 +5042,28 @@
           "or": 8,
           "rate": 0.8,
           "pairs": 10,
+          "aShare": 0.094,
+          "bShare": 0.115,
           "marketWide": false
         },
-        { "a": "PowerShell", "b": "Bash", "or": 7, "rate": 0.7, "pairs": 10, "marketWide": false },
+        {
+          "a": "PowerShell",
+          "b": "Bash",
+          "or": 7,
+          "rate": 0.7,
+          "pairs": 10,
+          "aShare": 0.089,
+          "bShare": 0.157,
+          "marketWide": false
+        },
         {
           "a": "Google Workspace",
           "b": "Microsoft 365",
           "or": 6,
           "rate": 0.75,
           "pairs": 8,
+          "aShare": 0.147,
+          "bShare": 0.12,
           "marketWide": false
         },
         {
@@ -3926,6 +5072,8 @@
           "or": 5,
           "rate": 0.625,
           "pairs": 8,
+          "aShare": 0.089,
+          "bShare": 0.136,
           "marketWide": false
         },
         {
@@ -3934,9 +5082,20 @@
           "or": 3,
           "rate": 0.75,
           "pairs": 4,
+          "aShare": 0.058,
+          "bShare": 0.052,
           "marketWide": false
         },
-        { "a": "PostgreSQL", "b": "MySQL", "or": 6, "rate": 0.75, "pairs": 8, "marketWide": true }
+        {
+          "a": "PostgreSQL",
+          "b": "MySQL",
+          "or": 6,
+          "rate": 0.75,
+          "pairs": 8,
+          "aShare": 0.068,
+          "bShare": 0.073,
+          "marketWide": true
+        }
       ],
       "roles": [
         "Systems Administrator",
@@ -4072,14 +5231,34 @@
       "name": "Security",
       "thin": false,
       "forks": [
-        { "a": "Bash", "b": "Python", "or": 11, "rate": 0.647, "pairs": 17, "marketWide": false },
-        { "a": "XDR", "b": "EDR", "or": 9, "rate": 1.0, "pairs": 9, "marketWide": false },
+        {
+          "a": "Bash",
+          "b": "Python",
+          "or": 11,
+          "rate": 0.647,
+          "pairs": 17,
+          "aShare": 0.191,
+          "bShare": 0.309,
+          "marketWide": false
+        },
+        {
+          "a": "XDR",
+          "b": "EDR",
+          "or": 9,
+          "rate": 1.0,
+          "pairs": 9,
+          "aShare": 0.096,
+          "bShare": 0.17,
+          "marketWide": false
+        },
         {
           "a": "PowerShell",
           "b": "Python",
           "or": 8,
           "rate": 0.571,
           "pairs": 14,
+          "aShare": 0.16,
+          "bShare": 0.309,
           "marketWide": false
         },
         {
@@ -4088,16 +5267,90 @@
           "or": 7,
           "rate": 0.636,
           "pairs": 11,
+          "aShare": 0.16,
+          "bShare": 0.191,
           "marketWide": false
         },
-        { "a": "PHP", "b": "Python", "or": 3, "rate": 0.6, "pairs": 5, "marketWide": false },
-        { "a": "PHP", "b": "Java", "or": 3, "rate": 0.6, "pairs": 5, "marketWide": false },
-        { "a": "JavaScript", "b": "Java", "or": 3, "rate": 0.75, "pairs": 4, "marketWide": false },
-        { "a": "AWS", "b": "Azure", "or": 6, "rate": 1.0, "pairs": 6, "marketWide": true },
-        { "a": "Java", "b": "Python", "or": 5, "rate": 0.556, "pairs": 9, "marketWide": true },
-        { "a": "Azure", "b": "Google Cloud", "or": 5, "rate": 1.0, "pairs": 5, "marketWide": true },
-        { "a": "AWS", "b": "Google Cloud", "or": 5, "rate": 1.0, "pairs": 5, "marketWide": true },
-        { "a": "JavaScript", "b": "Python", "or": 4, "rate": 0.8, "pairs": 5, "marketWide": true }
+        {
+          "a": "PHP",
+          "b": "Python",
+          "or": 3,
+          "rate": 0.6,
+          "pairs": 5,
+          "aShare": 0.053,
+          "bShare": 0.309,
+          "marketWide": false
+        },
+        {
+          "a": "PHP",
+          "b": "Java",
+          "or": 3,
+          "rate": 0.6,
+          "pairs": 5,
+          "aShare": 0.053,
+          "bShare": 0.096,
+          "marketWide": false
+        },
+        {
+          "a": "JavaScript",
+          "b": "Java",
+          "or": 3,
+          "rate": 0.75,
+          "pairs": 4,
+          "aShare": 0.053,
+          "bShare": 0.096,
+          "marketWide": false
+        },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 6,
+          "rate": 1.0,
+          "pairs": 6,
+          "aShare": 0.128,
+          "bShare": 0.138,
+          "marketWide": true
+        },
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 5,
+          "rate": 0.556,
+          "pairs": 9,
+          "aShare": 0.096,
+          "bShare": 0.309,
+          "marketWide": true
+        },
+        {
+          "a": "Azure",
+          "b": "Google Cloud",
+          "or": 5,
+          "rate": 1.0,
+          "pairs": 5,
+          "aShare": 0.138,
+          "bShare": 0.096,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 5,
+          "rate": 1.0,
+          "pairs": 5,
+          "aShare": 0.128,
+          "bShare": 0.096,
+          "marketWide": true
+        },
+        {
+          "a": "JavaScript",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.8,
+          "pairs": 5,
+          "aShare": 0.053,
+          "bShare": 0.309,
+          "marketWide": true
+        }
       ],
       "roles": ["Security Engineer"],
       "family": "security",
@@ -4238,22 +5491,44 @@
       "name": "Data",
       "thin": false,
       "forks": [
-        { "a": "ELT", "b": "ETL", "or": 52, "rate": 0.881, "pairs": 59, "marketWide": false },
+        {
+          "a": "ELT",
+          "b": "ETL",
+          "or": 52,
+          "rate": 0.881,
+          "pairs": 59,
+          "aShare": 0.217,
+          "bShare": 0.339,
+          "marketWide": false
+        },
         {
           "a": "Power BI",
           "b": "Tableau",
           "or": 28,
           "rate": 0.966,
           "pairs": 29,
+          "aShare": 0.161,
+          "bShare": 0.178,
           "marketWide": false
         },
-        { "a": "Power BI", "b": "Looker", "or": 21, "rate": 1.0, "pairs": 21, "marketWide": false },
+        {
+          "a": "Power BI",
+          "b": "Looker",
+          "or": 21,
+          "rate": 1.0,
+          "pairs": 21,
+          "aShare": 0.161,
+          "bShare": 0.105,
+          "marketWide": false
+        },
         {
           "a": "Tableau",
           "b": "Looker",
           "or": 20,
           "rate": 0.909,
           "pairs": 22,
+          "aShare": 0.178,
+          "bShare": 0.105,
           "marketWide": false
         },
         {
@@ -4262,6 +5537,8 @@
           "or": 13,
           "rate": 0.813,
           "pairs": 16,
+          "aShare": 0.175,
+          "bShare": 0.119,
           "marketWide": false
         },
         {
@@ -4270,6 +5547,8 @@
           "or": 11,
           "rate": 0.733,
           "pairs": 15,
+          "aShare": 0.091,
+          "bShare": 0.052,
           "marketWide": false
         },
         {
@@ -4278,6 +5557,8 @@
           "or": 11,
           "rate": 0.786,
           "pairs": 14,
+          "aShare": 0.108,
+          "bShare": 0.119,
           "marketWide": false
         },
         {
@@ -4286,6 +5567,8 @@
           "or": 10,
           "rate": 0.833,
           "pairs": 12,
+          "aShare": 0.175,
+          "bShare": 0.108,
           "marketWide": false
         },
         {
@@ -4294,6 +5577,8 @@
           "or": 5,
           "rate": 0.556,
           "pairs": 9,
+          "aShare": 0.175,
+          "bShare": 0.199,
           "marketWide": false
         },
         {
@@ -4302,6 +5587,8 @@
           "or": 5,
           "rate": 0.625,
           "pairs": 8,
+          "aShare": 0.199,
+          "bShare": 0.119,
           "marketWide": false
         },
         {
@@ -4310,16 +5597,38 @@
           "or": 4,
           "rate": 0.667,
           "pairs": 6,
+          "aShare": 0.091,
+          "bShare": 0.136,
           "marketWide": false
         },
-        { "a": "AWS", "b": "Azure", "or": 16, "rate": 0.842, "pairs": 19, "marketWide": true },
-        { "a": "AWS", "b": "Google Cloud", "or": 13, "rate": 1.0, "pairs": 13, "marketWide": true },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 16,
+          "rate": 0.842,
+          "pairs": 19,
+          "aShare": 0.147,
+          "bShare": 0.157,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 13,
+          "rate": 1.0,
+          "pairs": 13,
+          "aShare": 0.147,
+          "bShare": 0.119,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 12,
           "rate": 1.0,
           "pairs": 12,
+          "aShare": 0.157,
+          "bShare": 0.119,
           "marketWide": true
         }
       ],
@@ -4476,13 +5785,24 @@
       "name": "Data engineering",
       "thin": false,
       "forks": [
-        { "a": "ELT", "b": "ETL", "or": 50, "rate": 0.877, "pairs": 57, "marketWide": false },
+        {
+          "a": "ELT",
+          "b": "ETL",
+          "or": 50,
+          "rate": 0.877,
+          "pairs": 57,
+          "aShare": 0.299,
+          "bShare": 0.431,
+          "marketWide": false
+        },
         {
           "a": "BigQuery",
           "b": "Snowflake",
           "or": 10,
           "rate": 0.833,
           "pairs": 12,
+          "aShare": 0.178,
+          "bShare": 0.152,
           "marketWide": false
         },
         {
@@ -4491,6 +5811,8 @@
           "or": 8,
           "rate": 0.727,
           "pairs": 11,
+          "aShare": 0.127,
+          "bShare": 0.152,
           "marketWide": false
         },
         {
@@ -4499,6 +5821,8 @@
           "or": 7,
           "rate": 0.778,
           "pairs": 9,
+          "aShare": 0.178,
+          "bShare": 0.127,
           "marketWide": false
         },
         {
@@ -4507,6 +5831,8 @@
           "or": 5,
           "rate": 0.556,
           "pairs": 9,
+          "aShare": 0.178,
+          "bShare": 0.274,
           "marketWide": false
         },
         {
@@ -4515,6 +5841,8 @@
           "or": 5,
           "rate": 0.625,
           "pairs": 8,
+          "aShare": 0.274,
+          "bShare": 0.152,
           "marketWide": false
         },
         {
@@ -4523,6 +5851,8 @@
           "or": 4,
           "rate": 0.667,
           "pairs": 6,
+          "aShare": 0.127,
+          "bShare": 0.183,
           "marketWide": false
         },
         {
@@ -4531,20 +5861,60 @@
           "or": 3,
           "rate": 0.6,
           "pairs": 5,
+          "aShare": 0.127,
+          "bShare": 0.066,
           "marketWide": false
         },
-        { "a": "AWS", "b": "Azure", "or": 16, "rate": 0.842, "pairs": 19, "marketWide": true },
-        { "a": "AWS", "b": "Google Cloud", "or": 13, "rate": 1.0, "pairs": 13, "marketWide": true },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 16,
+          "rate": 0.842,
+          "pairs": 19,
+          "aShare": 0.208,
+          "bShare": 0.223,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 13,
+          "rate": 1.0,
+          "pairs": 13,
+          "aShare": 0.208,
+          "bShare": 0.157,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 12,
           "rate": 1.0,
           "pairs": 12,
+          "aShare": 0.223,
+          "bShare": 0.157,
           "marketWide": true
         },
-        { "a": "PostgreSQL", "b": "MySQL", "or": 6, "rate": 0.6, "pairs": 10, "marketWide": true },
-        { "a": "Java", "b": "Python", "or": 6, "rate": 0.75, "pairs": 8, "marketWide": true }
+        {
+          "a": "PostgreSQL",
+          "b": "MySQL",
+          "or": 6,
+          "rate": 0.6,
+          "pairs": 10,
+          "aShare": 0.183,
+          "bShare": 0.066,
+          "marketWide": true
+        },
+        {
+          "a": "Java",
+          "b": "Python",
+          "or": 6,
+          "rate": 0.75,
+          "pairs": 8,
+          "aShare": 0.056,
+          "bShare": 0.64,
+          "marketWide": true
+        }
       ],
       "roles": ["Data Engineer", "Analytics Engineer", "Database Engineer"],
       "family": "data",
@@ -4715,15 +6085,28 @@
           "or": 25,
           "rate": 0.962,
           "pairs": 26,
+          "aShare": 0.416,
+          "bShare": 0.472,
           "marketWide": false
         },
-        { "a": "Power BI", "b": "Looker", "or": 18, "rate": 1.0, "pairs": 18, "marketWide": false },
+        {
+          "a": "Power BI",
+          "b": "Looker",
+          "or": 18,
+          "rate": 1.0,
+          "pairs": 18,
+          "aShare": 0.416,
+          "bShare": 0.281,
+          "marketWide": false
+        },
         {
           "a": "Tableau",
           "b": "Looker",
           "or": 17,
           "rate": 0.895,
           "pairs": 19,
+          "aShare": 0.472,
+          "bShare": 0.281,
           "marketWide": false
         },
         {
@@ -4732,6 +6115,8 @@
           "or": 11,
           "rate": 0.733,
           "pairs": 15,
+          "aShare": 0.281,
+          "bShare": 0.169,
           "marketWide": false
         }
       ],
@@ -4888,6 +6273,8 @@
           "or": 31,
           "rate": 0.795,
           "pairs": 39,
+          "aShare": 0.156,
+          "bShare": 0.241,
           "marketWide": false
         },
         {
@@ -4896,6 +6283,8 @@
           "or": 12,
           "rate": 0.75,
           "pairs": 16,
+          "aShare": 0.086,
+          "bShare": 0.117,
           "marketWide": false
         },
         {
@@ -4904,6 +6293,8 @@
           "or": 10,
           "rate": 0.833,
           "pairs": 12,
+          "aShare": 0.054,
+          "bShare": 0.117,
           "marketWide": false
         },
         {
@@ -4912,6 +6303,8 @@
           "or": 10,
           "rate": 0.714,
           "pairs": 14,
+          "aShare": 0.136,
+          "bShare": 0.058,
           "marketWide": false
         },
         {
@@ -4920,6 +6313,8 @@
           "or": 9,
           "rate": 0.75,
           "pairs": 12,
+          "aShare": 0.054,
+          "bShare": 0.066,
           "marketWide": false
         },
         {
@@ -4928,6 +6323,8 @@
           "or": 3,
           "rate": 0.75,
           "pairs": 4,
+          "aShare": 0.086,
+          "bShare": 0.054,
           "marketWide": false
         },
         {
@@ -4936,15 +6333,28 @@
           "or": 24,
           "rate": 0.96,
           "pairs": 25,
+          "aShare": 0.167,
+          "bShare": 0.121,
           "marketWide": true
         },
-        { "a": "AWS", "b": "Azure", "or": 20, "rate": 0.952, "pairs": 21, "marketWide": true },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 20,
+          "rate": 0.952,
+          "pairs": 21,
+          "aShare": 0.167,
+          "bShare": 0.125,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 19,
           "rate": 0.95,
           "pairs": 20,
+          "aShare": 0.125,
+          "bShare": 0.121,
           "marketWide": true
         },
         {
@@ -4953,6 +6363,8 @@
           "or": 9,
           "rate": 0.692,
           "pairs": 13,
+          "aShare": 0.093,
+          "bShare": 0.058,
           "marketWide": true
         }
       ],
@@ -5122,6 +6534,8 @@
           "or": 10,
           "rate": 0.714,
           "pairs": 14,
+          "aShare": 0.212,
+          "bShare": 0.093,
           "marketWide": false
         },
         {
@@ -5130,15 +6544,28 @@
           "or": 10,
           "rate": 0.769,
           "pairs": 13,
+          "aShare": 0.119,
+          "bShare": 0.172,
           "marketWide": false
         },
-        { "a": "Gemini", "b": "OpenAI", "or": 9, "rate": 0.818, "pairs": 11, "marketWide": false },
+        {
+          "a": "Gemini",
+          "b": "OpenAI",
+          "or": 9,
+          "rate": 0.818,
+          "pairs": 11,
+          "aShare": 0.079,
+          "bShare": 0.212,
+          "marketWide": false
+        },
         {
           "a": "LlamaIndex",
           "b": "LangChain",
           "or": 9,
           "rate": 0.818,
           "pairs": 11,
+          "aShare": 0.086,
+          "bShare": 0.172,
           "marketWide": false
         },
         {
@@ -5147,6 +6574,8 @@
           "or": 7,
           "rate": 0.875,
           "pairs": 8,
+          "aShare": 0.053,
+          "bShare": 0.066,
           "marketWide": false
         },
         {
@@ -5155,15 +6584,28 @@
           "or": 7,
           "rate": 0.778,
           "pairs": 9,
+          "aShare": 0.06,
+          "bShare": 0.126,
           "marketWide": false
         },
-        { "a": "pgvector", "b": "Pinecone", "or": 6, "rate": 1.0, "pairs": 6, "marketWide": false },
+        {
+          "a": "pgvector",
+          "b": "Pinecone",
+          "or": 6,
+          "rate": 1.0,
+          "pairs": 6,
+          "aShare": 0.053,
+          "bShare": 0.066,
+          "marketWide": false
+        },
         {
           "a": "Codex",
           "b": "Claude Code",
           "or": 6,
           "rate": 0.667,
           "pairs": 9,
+          "aShare": 0.06,
+          "bShare": 0.146,
           "marketWide": false
         },
         {
@@ -5172,16 +6614,38 @@
           "or": 5,
           "rate": 0.833,
           "pairs": 6,
+          "aShare": 0.079,
+          "bShare": 0.093,
           "marketWide": false
         },
-        { "a": "Codex", "b": "Cursor", "or": 5, "rate": 0.833, "pairs": 6, "marketWide": false },
-        { "a": "pgvector", "b": "Weaviate", "or": 4, "rate": 1.0, "pairs": 4, "marketWide": false },
+        {
+          "a": "Codex",
+          "b": "Cursor",
+          "or": 5,
+          "rate": 0.833,
+          "pairs": 6,
+          "aShare": 0.06,
+          "bShare": 0.079,
+          "marketWide": false
+        },
+        {
+          "a": "pgvector",
+          "b": "Weaviate",
+          "or": 4,
+          "rate": 1.0,
+          "pairs": 4,
+          "aShare": 0.053,
+          "bShare": 0.053,
+          "marketWide": false
+        },
         {
           "a": "AWS Bedrock",
           "b": "OpenAI",
           "or": 3,
           "rate": 0.75,
           "pairs": 4,
+          "aShare": 0.053,
+          "bShare": 0.212,
           "marketWide": false
         },
         {
@@ -5190,6 +6654,8 @@
           "or": 3,
           "rate": 0.75,
           "pairs": 4,
+          "aShare": 0.119,
+          "bShare": 0.086,
           "marketWide": false
         },
         {
@@ -5198,19 +6664,50 @@
           "or": 9,
           "rate": 0.9,
           "pairs": 10,
+          "aShare": 0.126,
+          "bShare": 0.086,
           "marketWide": true
         },
-        { "a": "AWS", "b": "Azure", "or": 9, "rate": 0.9, "pairs": 10, "marketWide": true },
-        { "a": "AWS", "b": "Google Cloud", "or": 9, "rate": 0.9, "pairs": 10, "marketWide": true },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 9,
+          "rate": 0.9,
+          "pairs": 10,
+          "aShare": 0.146,
+          "bShare": 0.126,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 9,
+          "rate": 0.9,
+          "pairs": 10,
+          "aShare": 0.146,
+          "bShare": 0.086,
+          "marketWide": true
+        },
         {
           "a": "Claude Code",
           "b": "Cursor",
           "or": 7,
           "rate": 0.636,
           "pairs": 11,
+          "aShare": 0.146,
+          "bShare": 0.079,
           "marketWide": true
         },
-        { "a": "JavaScript", "b": "Python", "or": 4, "rate": 0.667, "pairs": 6, "marketWide": true }
+        {
+          "a": "JavaScript",
+          "b": "Python",
+          "or": 4,
+          "rate": 0.667,
+          "pairs": 6,
+          "aShare": 0.066,
+          "bShare": 0.715,
+          "marketWide": true
+        }
       ],
       "roles": ["AI Engineer"],
       "family": "ai",
@@ -5381,6 +6878,8 @@
           "or": 24,
           "rate": 0.8,
           "pairs": 30,
+          "aShare": 0.292,
+          "bShare": 0.406,
           "marketWide": false
         },
         {
@@ -5389,6 +6888,8 @@
           "or": 9,
           "rate": 0.75,
           "pairs": 12,
+          "aShare": 0.132,
+          "bShare": 0.142,
           "marketWide": false
         },
         {
@@ -5397,6 +6898,8 @@
           "or": 6,
           "rate": 0.857,
           "pairs": 7,
+          "aShare": 0.132,
+          "bShare": 0.066,
           "marketWide": false
         },
         {
@@ -5405,16 +6908,38 @@
           "or": 5,
           "rate": 0.833,
           "pairs": 6,
+          "aShare": 0.066,
+          "bShare": 0.142,
           "marketWide": false
         },
-        { "a": "AWS", "b": "Google Cloud", "or": 15, "rate": 1.0, "pairs": 15, "marketWide": true },
-        { "a": "AWS", "b": "Azure", "or": 11, "rate": 1.0, "pairs": 11, "marketWide": true },
+        {
+          "a": "AWS",
+          "b": "Google Cloud",
+          "or": 15,
+          "rate": 1.0,
+          "pairs": 15,
+          "aShare": 0.198,
+          "bShare": 0.17,
+          "marketWide": true
+        },
+        {
+          "a": "AWS",
+          "b": "Azure",
+          "or": 11,
+          "rate": 1.0,
+          "pairs": 11,
+          "aShare": 0.198,
+          "bShare": 0.123,
+          "marketWide": true
+        },
         {
           "a": "Azure",
           "b": "Google Cloud",
           "or": 10,
           "rate": 1.0,
           "pairs": 10,
+          "aShare": 0.123,
+          "bShare": 0.17,
           "marketWide": true
         }
       ],
@@ -5573,17 +7098,46 @@
       "name": "Embedded & Hardware",
       "thin": false,
       "forks": [
-        { "a": "C", "b": "C++", "or": 37, "rate": 0.552, "pairs": 67, "marketWide": false },
+        {
+          "a": "C",
+          "b": "C++",
+          "or": 37,
+          "rate": 0.552,
+          "pairs": 67,
+          "aShare": 0.267,
+          "bShare": 0.33,
+          "marketWide": false
+        },
         {
           "a": "KiCad",
           "b": "Altium Designer",
           "or": 13,
           "rate": 0.813,
           "pairs": 16,
+          "aShare": 0.05,
+          "bShare": 0.123,
           "marketWide": false
         },
-        { "a": "ArduPilot", "b": "PX4", "or": 9, "rate": 0.643, "pairs": 14, "marketWide": false },
-        { "a": "Betaflight", "b": "PX4", "or": 3, "rate": 0.5, "pairs": 6, "marketWide": false }
+        {
+          "a": "ArduPilot",
+          "b": "PX4",
+          "or": 9,
+          "rate": 0.643,
+          "pairs": 14,
+          "aShare": 0.173,
+          "bShare": 0.05,
+          "marketWide": false
+        },
+        {
+          "a": "Betaflight",
+          "b": "PX4",
+          "or": 3,
+          "rate": 0.5,
+          "pairs": 6,
+          "aShare": 0.069,
+          "bShare": 0.05,
+          "marketWide": false
+        }
       ],
       "roles": ["Embedded Engineer", "Hardware Engineer", "FPGA Engineer"],
       "family": "embedded",
@@ -5756,8 +7310,26 @@
       "name": "Firmware",
       "thin": false,
       "forks": [
-        { "a": "C", "b": "C++", "or": 35, "rate": 0.547, "pairs": 64, "marketWide": false },
-        { "a": "ArduPilot", "b": "PX4", "or": 7, "rate": 0.636, "pairs": 11, "marketWide": false }
+        {
+          "a": "C",
+          "b": "C++",
+          "or": 35,
+          "rate": 0.547,
+          "pairs": 64,
+          "aShare": 0.497,
+          "bShare": 0.606,
+          "marketWide": false
+        },
+        {
+          "a": "ArduPilot",
+          "b": "PX4",
+          "or": 7,
+          "rate": 0.636,
+          "pairs": 11,
+          "aShare": 0.255,
+          "bShare": 0.079,
+          "marketWide": false
+        }
       ],
       "roles": ["Embedded Engineer"],
       "family": "embedded",
@@ -5970,6 +7542,8 @@
           "or": 12,
           "rate": 0.857,
           "pairs": 14,
+          "aShare": 0.092,
+          "bShare": 0.229,
           "marketWide": false
         },
         {
@@ -5978,9 +7552,20 @@
           "or": 10,
           "rate": 0.909,
           "pairs": 11,
+          "aShare": 0.072,
+          "bShare": 0.15,
           "marketWide": false
         },
-        { "a": "STM32", "b": "ESP32", "or": 5, "rate": 0.714, "pairs": 7, "marketWide": false }
+        {
+          "a": "STM32",
+          "b": "ESP32",
+          "or": 5,
+          "rate": 0.714,
+          "pairs": 7,
+          "aShare": 0.078,
+          "bShare": 0.052,
+          "marketWide": false
+        }
       ],
       "roles": ["Hardware Engineer", "FPGA Engineer"],
       "family": "embedded",
@@ -6137,15 +7722,44 @@
       "name": "Drones",
       "thin": false,
       "forks": [
-        { "a": "ArduPilot", "b": "PX4", "or": 10, "rate": 0.588, "pairs": 17, "marketWide": false },
-        { "a": "C", "b": "C++", "or": 9, "rate": 0.75, "pairs": 12, "marketWide": false },
-        { "a": "ArduPilot", "b": "iNav", "or": 4, "rate": 0.667, "pairs": 6, "marketWide": false },
+        {
+          "a": "ArduPilot",
+          "b": "PX4",
+          "or": 10,
+          "rate": 0.588,
+          "pairs": 17,
+          "aShare": 0.714,
+          "bShare": 0.226,
+          "marketWide": false
+        },
+        {
+          "a": "C",
+          "b": "C++",
+          "or": 9,
+          "rate": 0.75,
+          "pairs": 12,
+          "aShare": 0.155,
+          "bShare": 0.333,
+          "marketWide": false
+        },
+        {
+          "a": "ArduPilot",
+          "b": "iNav",
+          "or": 4,
+          "rate": 0.667,
+          "pairs": 6,
+          "aShare": 0.714,
+          "bShare": 0.107,
+          "marketWide": false
+        },
         {
           "a": "NVIDIA Jetson",
           "b": "Raspberry Pi",
           "or": 4,
           "rate": 0.8,
           "pairs": 5,
+          "aShare": 0.06,
+          "bShare": 0.095,
           "marketWide": false
         },
         {
@@ -6154,9 +7768,20 @@
           "or": 4,
           "rate": 0.667,
           "pairs": 6,
+          "aShare": 0.071,
+          "bShare": 0.107,
           "marketWide": false
         },
-        { "a": "Betaflight", "b": "PX4", "or": 3, "rate": 0.5, "pairs": 6, "marketWide": false }
+        {
+          "a": "Betaflight",
+          "b": "PX4",
+          "or": 3,
+          "rate": 0.5,
+          "pairs": 6,
+          "aShare": 0.262,
+          "bShare": 0.226,
+          "marketWide": false
+        }
       ],
       "roles": ["Embedded Engineer", "Hardware Engineer", "FPGA Engineer", "Software Engineer"],
       "family": "embedded",
@@ -6356,7 +7981,16 @@
       "name": "ERP & CRM",
       "thin": true,
       "forks": [
-        { "a": "SOAP", "b": "REST-API", "or": 3, "rate": 0.5, "pairs": 6, "marketWide": false }
+        {
+          "a": "SOAP",
+          "b": "REST-API",
+          "or": 3,
+          "rate": 0.5,
+          "pairs": 6,
+          "aShare": 0.122,
+          "bShare": 0.449,
+          "marketWide": false
+        }
       ],
       "roles": ["ERP / CRM Engineer"],
       "family": "business",
@@ -6547,7 +8181,7 @@
   ],
   "provenance": {
     "experiment": "pipeline/07-stacks.sql + pipeline/08-export-stacks.sql",
-    "generatedAt": "2026-09-26T00:38:19.110388+00:00",
+    "generatedAt": "2026-09-26T01:01:49.603234+00:00",
     "cohortPositions": 3563,
     "familyPositions": 3438
   },
