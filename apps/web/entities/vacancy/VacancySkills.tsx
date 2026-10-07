@@ -100,7 +100,7 @@ function ChoiceChip({
             )}
             style={{ transitionDelay: `${i * 40}ms` }}
           >
-            <SkillChip name={m.name} tone={m.held ? "have" : "optional"} size="xs" glyph={m.held} />
+            <SkillChip name={m.name} tone={m.held ? "have" : "optional"} size="xs" />
           </span>
         ))}
         <span className="order-last whitespace-nowrap font-mono text-2xs uppercase tracking-wider text-text-muted">
@@ -111,7 +111,7 @@ function ChoiceChip({
       {/* Opaque, so the edges read as sheets behind this one rather than
           lines crossing it. */}
       <span className="relative bg-bg-card">
-        <SkillChip name={label} tone={tone} size={size} glyph />
+        <SkillChip name={label} tone={tone} size={size} />
       </span>
     </span>
   );
@@ -163,7 +163,7 @@ export function VacancySkills({
                 members={u.members}
               />
             ) : (
-              <SkillChip key={u.id} name={u.label} tone={u.tone} size={size} glyph={have != null} />
+              <SkillChip key={u.id} name={u.label} tone={u.tone} size={size} />
             ),
           )}
         </div>
@@ -176,7 +176,6 @@ export function VacancySkills({
               name={s.name}
               tone={optTone(s)}
               size={size}
-              glyph={have != null && have.has(s.id)}
               dotted={have != null && have.has(s.id)}
             />
           ))}

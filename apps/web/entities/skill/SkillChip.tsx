@@ -10,8 +10,6 @@ export const SKILL_TONES = {
 
 export type SkillTone = keyof typeof SKILL_TONES;
 
-const GLYPHS: Partial<Record<SkillTone, string>> = { have: "✓", missing: "✗" };
-
 // One knob, not two: `xs` is the old `compact`, `md` is the vacancy page's hero
 // row, where skills are a headline fact rather than a footnote.
 const SIZES = {
@@ -27,24 +25,25 @@ export function SkillChip({
   tone,
   size = "sm",
   hash = false,
-  glyph = false,
   dotted = false,
 }: {
   name: string;
   tone: SkillTone;
   size?: SkillSize;
   hash?: boolean;
-  glyph?: boolean;
   dotted?: boolean;
 }) {
-  const mark = glyph ? GLYPHS[tone] : undefined;
   return (
     <span
-      className={cn("border font-mono", SIZES[size], dotted && "border-dotted", SKILL_TONES[tone])}
+      className={cn(
+        "inline-flex items-center border font-mono select-none",
+        SIZES[size],
+        dotted && "border-dotted",
+        SKILL_TONES[tone],
+      )}
     >
-      {mark ? <span aria-hidden>{mark} </span> : null}
       {hash ? "#" : null}
-      {name.toLowerCase()}
+      <span>{name.toLowerCase()}</span>
     </span>
   );
 }
