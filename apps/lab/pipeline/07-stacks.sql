@@ -80,23 +80,26 @@ ALTER TABLE metalab_stack_position ADD PRIMARY KEY (stack_id, position_id);
 
 -- Per stack and skill:
 --   share   P(skill | stack)        how often the stack asks for it
---   lift    share / prevalence      how much more than the market at large
+--   lift    share / share outside the stack   how much more than everyone else;
+--           vs the whole market, a stack that IS 40% of it could never score high
 --   owned   P(stack | skill)        how rarely the skill is asked for elsewhere
 DROP TABLE IF EXISTS metalab_stack_skill;
 CREATE TABLE metalab_stack_skill AS
-WITH n AS (SELECT stack_id, count(*)::float8 AS n FROM metalab_stack_position GROUP BY stack_id)
+WITH n AS (SELECT stack_id, count(*)::float8 AS n FROM metalab_stack_position GROUP BY stack_id),
+corpus AS (SELECT n_positions::float8 AS n FROM metalab_corpus WHERE rule = 'rep')
 SELECT sp.stack_id, ps.node_id, s.canonical_name, s.slug,
        count(*)::int AS support,
        n.n::int AS stack_positions,
        count(*) / n.n AS share,
-       (count(*) / n.n) / s.prevalence AS lift,
+       (count(*) / n.n) / greatest((s.support - count(*)) / (corpus.n - n.n), 0.5 / (corpus.n - n.n)) AS lift,
        count(*)::float8 / s.support AS owned,
        s.support AS global_support
 FROM metalab_stack_position sp
 JOIN metalab_position_skill ps ON ps.rule = 'rep' AND ps.position_id = sp.position_id
 JOIN metalab_skill s ON s.rule = 'rep' AND s.node_id = ps.node_id
 JOIN n ON n.stack_id = sp.stack_id
-GROUP BY sp.stack_id, ps.node_id, s.canonical_name, s.slug, s.support, s.prevalence, n.n;
+CROSS JOIN corpus
+GROUP BY sp.stack_id, ps.node_id, s.canonical_name, s.slug, s.support, s.prevalence, n.n, corpus.n;
 
 -- "Pick one" inside a stack: both skills in the same anyOf group of a posting.
 -- Measured on the stack's own positions, so "Kotlin or Swift" in mobile is not
@@ -111,3 +114,57 @@ JOIN metalab_position_skill a ON a.rule = 'rep' AND a.position_id = sp.position_
 JOIN metalab_position_skill b ON b.rule = 'rep' AND b.position_id = sp.position_id AND b.node_id > a.node_id
 GROUP BY sp.stack_id, a.node_id, b.node_id
 HAVING count(*) FILTER (WHERE a.requirement_group = b.requirement_group) >= 3;
+
+-- Domain of a stack's positions (positions.domain_node_id; ~75% of the cohort
+-- has one). lift = share / the domain's share outside the stack, both
+-- measured on positions that have a domain.
+DROP TABLE IF EXISTS metalab_stack_domain;
+CREATE TABLE metalab_stack_domain AS
+WITH pd AS (
+  SELECT c.position_id, d.canonical_name AS domain
+  FROM metalab_cohort c
+  JOIN positions p ON p.position_id = c.position_id
+  JOIN nodes d ON d.id = p.domain_node_id
+),
+market AS (SELECT domain, count(*)::float8 AS n FROM pd GROUP BY domain),
+total AS (SELECT count(*)::float8 AS n FROM pd),
+counted AS (
+  SELECT sp.stack_id, pd.domain, count(*)::int AS positions,
+         sum(count(*)) OVER (PARTITION BY sp.stack_id)::int AS stack_with_domain
+  FROM metalab_stack_position sp JOIN pd USING (position_id)
+  GROUP BY sp.stack_id, pd.domain
+)
+SELECT c.*, c.positions::float8 / c.stack_with_domain AS share,
+       (c.positions::float8 / c.stack_with_domain)
+         / greatest((m.n - c.positions) / (t.n - c.stack_with_domain), 0.5 / (t.n - c.stack_with_domain)) AS lift
+FROM counted c JOIN market m USING (domain) CROSS JOIN total t;
+
+-- Track candidates: a (stack, domain) cell whose positions ask for skills the
+-- stack as a whole does not. lift here is P(skill | cell) / P(skill | stack),
+-- so a domain that only relabels the stack (firmware x DefTech, 80% of it)
+-- scores nothing, and one that changes the job (Python x AI → LLM, RAG) does.
+DROP TABLE IF EXISTS metalab_track_skill;
+CREATE TABLE metalab_track_skill AS
+WITH leaf AS (
+  SELECT d.id FROM metalab_stack_def d
+  WHERE d.id <> d.family
+     OR NOT EXISTS (SELECT 1 FROM metalab_stack_def o WHERE o.family = d.id AND o.id <> d.id)
+),
+cell AS (
+  SELECT sp.stack_id, d.canonical_name AS domain, sp.position_id
+  FROM metalab_stack_position sp
+  JOIN positions p ON p.position_id = sp.position_id
+  JOIN nodes d ON d.id = p.domain_node_id
+  WHERE sp.stack_id IN (SELECT id FROM leaf)
+),
+cell_n AS (SELECT stack_id, domain, count(*)::int AS n FROM cell GROUP BY stack_id, domain)
+SELECT c.stack_id, c.domain, cn.n AS cell_positions, ss.canonical_name, ss.slug,
+       count(*)::int AS support,
+       count(*)::float8 / cn.n AS share,
+       ss.share AS stack_share,
+       (count(*)::float8 / cn.n) / ss.share AS lift
+FROM cell c
+JOIN cell_n cn USING (stack_id, domain)
+JOIN metalab_position_skill ps ON ps.rule = 'rep' AND ps.position_id = c.position_id
+JOIN metalab_stack_skill ss ON ss.stack_id = c.stack_id AND ss.node_id = ps.node_id
+GROUP BY c.stack_id, c.domain, cn.n, ss.canonical_name, ss.slug, ss.share;

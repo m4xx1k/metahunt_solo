@@ -30,7 +30,7 @@ export const subStacks = (family: string) =>
 export const familyOf = (stack: Stack) => byId.get(stack.family) ?? stack;
 
 export const pct = (n: number) => `${Math.round(n * 100)}%`;
-export const times = (n: number) => (n >= 10 ? `${Math.round(n)}×` : `${n.toFixed(1)}×`);
+export const times = (n: number) => (n >= 100 ? "100×+" : n >= 10 ? `${Math.round(n)}×` : `${n.toFixed(1)}×`);
 export const fmt = (n: number) => n.toLocaleString("en-US").replace(/,/g, " ");
 
 /** The skills that say the most about a stack: specific first, then frequent. */

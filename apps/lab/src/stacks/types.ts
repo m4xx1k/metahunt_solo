@@ -20,6 +20,21 @@ export type Fork = {
   marketWide: boolean;
 };
 
+export type Domain = {
+  name: string;
+  positions: number;
+  share: number;
+  lift: number;
+};
+
+export type Track = {
+  stack: string;
+  domain: string;
+  positions: number;
+  distinct: number;
+  skills: Omit<Skill, "owned">[];
+};
+
 export type Stack = {
   id: string;
   family: string;
@@ -31,15 +46,18 @@ export type Stack = {
   thin: boolean;
   layers: Partial<Record<Layer, Skill[]>>;
   forks: Fork[];
+  domains?: Domain[];
 };
 
 export type StacksData = {
   provenance: {
     cohortPositions: number;
     familyPositions: number;
+    domainPositions?: number;
     generatedAt: string;
     experiment: string;
   };
   thresholds: Record<string, number>;
   stacks: Stack[];
+  tracks?: Track[];
 };

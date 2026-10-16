@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Tokens mirror apps/web/app/globals.css so this page reads as metahunt, not as the lab. */
+@theme inline {
+  --color-bg: #0d0f12;
+  --color-bg-card: #14171c;
+  --color-bg-elev: #1a1d24;
+  --color-border: #2a2f38;
+  --color-border-strong: #3b424f;
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-text-muted: #6e7885;
+  --color-accent: #ffb380;
+  --color-accent-subtle-bg: #2a1c12;
+  --color-success: #3dd68c;
+  --color-warn: #f2b33d;
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-2xs: 0.625rem;
+  --shadow-brut-xs: 2px 2px 0 0 #000;
+  --shadow-brut-sm: 3px 3px 0 0 #000;
+  --shadow-brut: 4px 4px 0 0 #000;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+}
+
+@layer components {
+  .page-dot-grid {
+    background-image:
+      radial-gradient(60% 50% at 50% 0%, rgba(255, 179, 128, 0.08), transparent 70%),
+      radial-gradient(var(--color-border) 1px, transparent 1px);
+    background-size:
+      auto,
+      22px 22px;
+  }
+  .bento-glow {
+    background:
+      radial-gradient(320px 200px at 100% 0%, color-mix(in srgb, var(--fam, var(--color-accent)) 12%, transparent), transparent 75%),
+      var(--color-bg-card);
+  }
+}
+
