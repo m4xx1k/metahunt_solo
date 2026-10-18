@@ -119,7 +119,7 @@ function flag(argv: string[], name: string): string | null {
 
 function defaultPlanDir(): string {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  return join(".private", "dedup-rebuild", `plan-${stamp}`);
+  return join("notes", "dedup-rebuild", `plan-${stamp}`);
 }
 
 function ms(d: number): string {

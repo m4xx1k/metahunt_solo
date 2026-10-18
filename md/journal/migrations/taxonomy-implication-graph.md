@@ -79,7 +79,7 @@ third arm.
 **A3. The mutation journal (step 6 infrastructure).**
 
 `taxonomy-kind-map.md` step 6 assumes every mutating `TaxonomyService` call
-appends to `.private/journal/taxonomy-curation.jsonl`. It doesn't. Build it now —
+appends to `notes/journal/taxonomy-curation.jsonl`. It doesn't. Build it now —
 D can't ship without it.
 
 - One append per successful mutation, after commit:
@@ -87,7 +87,7 @@ D can't ship without it.
   `op ∈ { set-kind, verify, hide, rename, merge-into }`.
 - Write through a tiny `CurationJournal` service injected into `TaxonomyService`;
   a no-op when the path isn't set (tests, prod-read-only).
-- Path from env, defaulting to `.private/journal/taxonomy-curation.jsonl`
+- Path from env, defaulting to `notes/journal/taxonomy-curation.jsonl`
   (already gitignored).
 - The journal is append-only and local; it is the audit trail MET-121 asked for,
   earned as a side effect.
@@ -210,7 +210,7 @@ CLI op is a thin wrapper, same shape as `verify`.
 **D3. Journal → plan → apply.**
 
 ```
-1. curate locally on the map               → .private/journal/taxonomy-curation.jsonl   (Phase A3)
+1. curate locally on the map               → notes/journal/taxonomy-curation.jsonl   (Phase A3)
 2. scripts/journal-to-plan.mjs <jsonl>      → apps/etl/src/admin/taxonomy/plans/kind-v1.plan.json
 3. pnpm taxonomy:migrate --plan … (dry-run) → review verdicts
 4. DATABASE_URL=$(scripts/prod-db-url.sh) pnpm taxonomy:migrate --plan … --apply --yes-prod

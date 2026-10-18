@@ -293,7 +293,7 @@ direction is independent and blocks nothing.
 ## Step 6 — reaching prod
 
 Every mutating `TaxonomyService` call appends a line to
-`.private/journal/taxonomy-curation.jsonl`. A small script turns that journal
+`notes/journal/taxonomy-curation.jsonl`. A small script turns that journal
 into a normal plan file (needs one new op, `set-kind`; the rest exist), which
 replays against prod:
 

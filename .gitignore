@@ -22,6 +22,7 @@ apps/*/.env*.local
 
 # Business strategy, funnel metrics, session handoffs, drafts. Local-only:
 # the repo is public, so anything here would be published. See md/README.md#hygiene.
+notes/
 .private/
 
 # Personal notes (not engineering docs) — keep out of the project repo
@@ -35,8 +36,6 @@ THESIS_TODO.md
 offy-db/
 backups/
 
-# business/session docs — never commit
-.private/
 
 # Local screenshot scratch (visual checks, never a deliverable)
 scripts/.screenshots/

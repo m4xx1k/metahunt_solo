@@ -474,5 +474,5 @@ Market behaviour, last 30 days, per day:
 - Per-chat volume (30 d): median 6 messages/day, p90 26, max 78 (= the 6 × 13 cap); audible runs
   p90 10/day.
 
-Subscriber-level numbers stay in `.private/analysis/2026-09-28-alerts-measurements.md`.
+Subscriber-level numbers stay in `notes/analysis/2026-09-28-alerts-measurements.md`.
 

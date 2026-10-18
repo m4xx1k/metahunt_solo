@@ -208,4 +208,4 @@ How to write — see `md/README.md`.
 
 Small changes go into `md/journal/releases.md`. Bigger milestones go into `md/roadmap.md`.
 Current focus: Stage 08 (first-user validation). See `md/roadmap.md`. The launch
-audit and business plan are local-only in `.private/` — not in this repo.
+audit and business plan are local-only in `notes/` — not in this repo.

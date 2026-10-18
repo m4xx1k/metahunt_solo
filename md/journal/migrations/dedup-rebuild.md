@@ -18,7 +18,7 @@ via migration 0061, removed `AVG(v.embedding)` from rollup updates, and added ca
 
 This file is written for an agent running unattended. The owner is away and **cannot answer
 questions**. Every decision below is already made — do not re-open it. If something truly blocks
-you, write it down in `.private/dedup-rebuild/REPORT.md` under **Blocked**, skip that subtask,
+you, write it down in `notes/dedup-rebuild/REPORT.md` under **Blocked**, skip that subtask,
 and carry on with everything that does not depend on it.
 
 ### Hard boundaries — never cross, no matter what
@@ -31,7 +31,7 @@ and carry on with everything that does not depend on it.
 - Push `fix/dedup-rebuild` and open a **draft** PR — allowed. Do not mark it ready.
 - **OpenAI spend cap: $2 total** (one local `embed --force` over ~20.5k rows is ≈ $0.3).
 - Nothing with user PII goes into the repo (see `CLAUDE.md` §2). Vacancy titles/descriptions
-  are public job-board data, but corpus dumps and labelled pairs go to `.private/dedup-rebuild/`
+  are public job-board data, but corpus dumps and labelled pairs go to `notes/dedup-rebuild/`
   anyway (size, and descriptions are long).
 - Follow `CLAUDE.md` (pnpm only, minimal comments, English artifacts, `pnpm db:generate` for schema).
 
@@ -51,7 +51,7 @@ reads), skip T4/T5 local rehearsal, and say so in the report.
    `pnpm lint`, `pnpm build:all`, `pnpm test:etl`, `pnpm test:etl:int`, `pnpm test:web`, `pnpm db:check`.
 2. Full local rehearsal on a fresh prod dump: `embed --force` → `plan` → `apply` → `plan` shows
    **0 diff**; acceptance numbers in §4 met.
-3. `.private/dedup-rebuild/REPORT.md` written (shape in T9), including the exact prod rollout
+3. `notes/dedup-rebuild/REPORT.md` written (shape in T9), including the exact prod rollout
    commands for the owner and the 50 labelled pairs the owner should eyeball.
 
 ---
@@ -245,7 +245,7 @@ rollback must stay possible; schema drop is a follow-up PR after prod is verifie
 
 - [x] **T0 — Branch & baseline** — `git switch -c fix/dedup-rebuild` carrying the uncommitted
   tree; `pnpm test:etl` green; save prod baseline numbers (§1 queries) to
-  `.private/dedup-rebuild/baseline.md`. — *done when:* branch exists, baseline file written.
+  `notes/dedup-rebuild/baseline.md`. — *done when:* branch exists, baseline file written.
 
 - [x] **T1 — Rules module** — `match-rules.ts`: `titleKey`, `titleSim`, `shingles`, `containment`,
   `requisitionNo`, `vetoes`, `isRepost`, `isSame`. Pure, no DB. Unit tests with real-shaped cases:
@@ -268,7 +268,7 @@ rollback must stay possible; schema drop is a follow-up PR after prod is verifie
 
 - [x] **T4 — `plan` (read-only)** — new CLI command `dedup plan [--out <dir>]`: loads the corpus,
   builds the target partition, diffs against current. Writes to `<dir>` (default
-  `.private/dedup-rebuild/plan-<timestamp>/`):
+  `notes/dedup-rebuild/plan-<timestamp>/`):
   `summary.md` (groups before/after, members in multi-groups, size histogram, splits, merges,
   moved vacancies, `sameSourceViolations` before/after — must be 0 after, top-30 clusters with
   titles/company/sources, **positions newly eligible for the digest** = split-out positions with
@@ -285,7 +285,7 @@ rollback must stay possible; schema drop is a follow-up PR after prod is verifie
   `apply current.json` restores the original partition exactly; non-local target refused.
 
 - [x] **T6 — Golden set + eval** — from prod reads, sample ~300 pairs into
-  `.private/dedup-rebuild/golden.jsonl` (title, company, source, cleaned description, fingerprint,
+  `notes/dedup-rebuild/golden.jsonl` (title, company, source, cleaned description, fingerprint,
   seniority, role, published_at, label `same|different`, `labelConfidence`), stratified:
   60 same-source different-title merged, 60 same-source same-title merged, 60 cross-source
   same-title merged, 60 cross-source different-title merged, 60 unmerged near-misses (cosine
@@ -322,7 +322,7 @@ rollback must stay possible; schema drop is a follow-up PR after prod is verifie
 - [x] **T9 — Docs, PR, report** — ADR `md/journal/decisions/0016-dedup-pairwise-rebuild.md`
   (supersedes the relevant parts of 0012; read 0012 first); update `md/architecture/overview.md`
   dedup section; `md/journal/releases.md` entry; this tracker's subtasks/Decisions. Commit in
-  logical steps, push, open a **draft** PR. Write `.private/dedup-rebuild/REPORT.md`:
+  logical steps, push, open a **draft** PR. Write `notes/dedup-rebuild/REPORT.md`:
   **Summary** (5 lines) · **Acceptance** (table vs §4) · **Plan diff** (from T8) · **Golden eval**
   · **50 pairs to eyeball** · **Blocked / skipped** · **Prod rollout** (§5 commands, filled in with
   real paths) · **Risks left**. — *done when:* PR link and report exist.
@@ -445,6 +445,6 @@ drop in this PR, so the old code still runs).
 
 ## Links
 
-- Previous handoff: `.private/handoff-dedup-holywater-fix.md`
+- Previous handoff: `notes/dedup-rebuild/handoff-dedup-holywater-fix.md`
 - ADRs: 0012 (position grain & dedup state), 0015 (position read model), 0016 (this — to write)
 - PR: [#225](https://github.com/m4xx1k/metahunt_solo/pull/225) (draft)

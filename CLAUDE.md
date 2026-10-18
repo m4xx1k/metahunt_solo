@@ -57,7 +57,7 @@ Solo project, one owner, English artifacts / Ukrainian chat.
 - Never `npm` / `yarn` — pnpm only, anything else trashes the lockfile.
 - Never commit or push straight to `main`. Branch → PR → merge, so `origin/main` stays green
   and any session can start clean from it.
-- Never commit secrets. `.env`, `.env.local`, `.dev-admin.jwt`, `.private/`, `backups/` are
+- Never commit secrets. `.env`, `.env.local`, `.dev-admin.jwt`, `notes/`, `backups/` are
   gitignored and stay that way — **the repo is public.**
 - Never add a one-shot script to `scripts/` — see [`scripts/README.md`](scripts/README.md)
   for where a backfill goes instead.
@@ -76,7 +76,7 @@ apps/lab/     @metahunt/lab      isolated Vite research app (skill graph)     �
 libs/database @metahunt/database drizzle schema, migrations, seeds
 scripts/      operator tools only (permanent, re-runnable) — scripts/README.md
 md/           engineering docs — architecture/ journal/ runbook/ engineering/ roadmap.md
-.private/     product / business / strategy — gitignored, local only
+notes/        product / business / strategy — gitignored, local only (layout: notes/README.md)
 backups/      local DB dumps — gitignored
 ```
 
@@ -175,7 +175,7 @@ outlives its PR is stale code plus phantom containers.
 | Deploy, debug, env, local stack | `md/runbook/` |
 | Code style / patterns | `md/engineering/STYLE.md`, `md/engineering/DESIGN.md` |
 | Errors, logging, security, testing, review | `md/engineering/<TOPIC>.md` |
-| Product / UX / pricing / market | `.private/strategy/` (gitignored) |
+| Product / UX / pricing / market | `notes/strategy/` (gitignored) |
 | Stage status / what's next | `md/roadmap.md` |
 | What shipped lately | `md/journal/releases.md` |
 

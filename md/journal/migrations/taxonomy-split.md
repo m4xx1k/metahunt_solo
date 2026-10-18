@@ -76,7 +76,7 @@ complete. The inverse move restores every link.
   affected vacancies with one set-based statement. Measured on the local dump (2026-10-13): full
   derive of all 248k links 0.5–0.7 s; the `.NET` → `ASP.NET Core` edit relinks 439 vacancies in
   0.7 s (now 15 s); a pure view instead of the table makes reads 10–100× slower (0.3–0.8 s), so no.
-  Details: `.private/analysis/2026-10-13-taxonomy-next.md`.
+  Details: `notes/analysis/2026-10-13-taxonomy-next.md`.
 
 ## Known gaps
 
@@ -95,4 +95,4 @@ complete. The inverse move restores every link.
 ## Links
 
 - PR: #233 (draft)
-- Plan, glue audit, numbers, rollout: `.private/analysis/` (local only)
+- Plan, glue audit, numbers, rollout: `notes/analysis/` (local only)

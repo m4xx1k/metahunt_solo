@@ -123,7 +123,7 @@ async function main(): Promise<void> {
     const svc = app.get(TaxonomyService);
     const subscriptionRepair = app.get(SubscriptionRepairService);
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    const logPath = `.private/journal/taxonomy-migration-${plan.name}-${stamp}.jsonl`;
+    const logPath = `notes/journal/taxonomy-migration-${plan.name}-${stamp}.jsonl`;
 
     const before = await totals(db);
     logger.log(
