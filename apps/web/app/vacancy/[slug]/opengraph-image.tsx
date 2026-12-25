@@ -5,7 +5,8 @@ import { parseVacancyId } from "@/lib/seo/vacancy-url";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const revalidate = 900;
+export const dynamic = "force-static";
+export const revalidate = 86400;
 
 // The share card carries the facts someone decides on: role, employer, pay,
 // location. A launch link with no card at all was costing clicks outright.

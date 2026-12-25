@@ -1,3 +1,5 @@
+import { MONTH_S } from "../time";
+
 // Name + lifetime for the server-readable session cookie. Mirrors the
 // localStorage key in auth-token.ts but lives separately since this constant
 // is shared by a Server Component (layout.tsx), a Route Handler
@@ -7,4 +9,4 @@ export const SESSION_COOKIE = "metahunt_session";
 // Matches the backend JWT lifetime (apps/etl/src/platform/auth/auth.module.ts
 // signOptions.expiresIn: "30d") so the cookie doesn't outlive or expire ahead
 // of the token it carries.
-export const SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
+export const SESSION_COOKIE_MAX_AGE = MONTH_S;

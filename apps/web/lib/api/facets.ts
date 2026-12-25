@@ -3,6 +3,7 @@
 // search/add needs the whole list. Source of truth:
 // apps/etl/src/feed/feed.contract.ts. Hand-mirrored per ADR-0005.
 
+import { HOUR_S } from "../time";
 import { apiGet } from "./client";
 
 export interface NodeFacet {
@@ -34,7 +35,7 @@ export interface DomainFacetsResponse {
 // ISR-cache the catalogs: they only change on the hourly RSS ingest, but the
 // filter sidebar re-fetches them on every role/skill toggle (a URL change
 // re-runs the server page). Without this they hit the backend each toggle.
-const ISR = { next: { revalidate: 60 } } satisfies RequestInit;
+const ISR = { next: { revalidate: HOUR_S } } satisfies RequestInit;
 
 export const facetsApi = {
   roles: (init?: RequestInit) => apiGet<RoleFacetsResponse>("/feed/roles", init ?? ISR),

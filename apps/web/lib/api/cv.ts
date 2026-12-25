@@ -1,3 +1,4 @@
+import { MINUTE_S } from "../time";
 import { apiBase, apiDelete, apiGet, apiPost } from "./client";
 import { getToken } from "./auth-token";
 import type { RecommendResponse, SkillRef } from "./ranking";
@@ -55,7 +56,7 @@ export interface RoleSuggestionsResponse {
 export const cvApi = {
   // Seeded demo profiles for the picker. ISR-cached — the sample set is static
   // (changes only on a re-seed / deploy).
-  samples: () => apiGet<SampleCandidate[]>("/cv/samples", { next: { revalidate: 300 } }),
+  samples: () => apiGet<SampleCandidate[]>("/cv/samples", { next: { revalidate: 5 * MINUTE_S } }),
 
   // Multipart upload (PDF/.txt) — not via apiPost, which is JSON-only.
   uploadFile: async (file: File): Promise<CvIngestResult> => {

@@ -1,5 +1,6 @@
 import type { EmploymentType, VacancyDto } from "@/lib/api/vacancies";
 
+import { DAY_MS } from "../time";
 import { SITE_NAME, absoluteUrl } from "./site";
 import { vacancyPath } from "./vacancy-url";
 
@@ -46,7 +47,7 @@ export function parseLocation(raw: string): PostalAddress | null {
 
 export function validThrough(publishedAt: string): string {
   const from = new Date(publishedAt);
-  return new Date(from.getTime() + VACANCY_VALID_DAYS * 86_400_000).toISOString();
+  return new Date(from.getTime() + VACANCY_VALID_DAYS * DAY_MS).toISOString();
 }
 
 export function isExpired(publishedAt: string | null, now: number): boolean {

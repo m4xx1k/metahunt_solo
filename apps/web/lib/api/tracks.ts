@@ -3,6 +3,7 @@
 // Hand-mirrored per ADR-0005 (no shared libs/contracts/ until 2nd consumer).
 // See md/journal/migrations/taxonomy-navigation.md for the model.
 
+import { HOUR_S } from "../time";
 import { apiGet } from "./client";
 
 // ───────────────────────── Browse tree ─────────────────────────
@@ -58,7 +59,7 @@ export interface TrackPresetResponse {
 // on the hourly RSS ingest, never on a skill/role toggle. The page re-runs on
 // every toggle (URL change), so without this each chip click recomputes the
 // tracks count view (~340ms) and re-hits the backend for data that didn't move.
-const ISR = { next: { revalidate: 60 } } satisfies RequestInit;
+const ISR = { next: { revalidate: HOUR_S } } satisfies RequestInit;
 
 export const tracksApi = {
   get: (init?: RequestInit) => apiGet<TracksResponse>("/tracks", init ?? ISR),
