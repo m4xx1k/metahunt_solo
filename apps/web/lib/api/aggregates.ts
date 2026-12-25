@@ -3,6 +3,7 @@
 // types here until a second consumer justifies extracting libs/contracts.
 
 import type { Seniority, WorkFormat } from "./vacancies";
+import { HOUR_S } from "../time";
 import { apiGet } from "./client";
 
 export interface AggregateSourceCount {
@@ -21,11 +22,8 @@ export interface VacancyAggregates {
 }
 
 export const aggregatesApi = {
-  // ISR-cache aggregates for 60s by default: the snapshot only changes on
+  // ISR-cache aggregates for an hour by default: the snapshot only changes on
   // the hourly RSS schedule, so per-request fetches were wasted work.
   get: (init?: RequestInit) =>
-    apiGet<VacancyAggregates>(
-      "/market/aggregates",
-      init ?? { next: { revalidate: 60 } },
-    ),
+    apiGet<VacancyAggregates>("/market/aggregates", init ?? { next: { revalidate: HOUR_S } }),
 };

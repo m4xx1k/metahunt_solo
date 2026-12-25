@@ -20,6 +20,7 @@ import { tracksApi } from "@/lib/api/tracks";
 import { facetsApi } from "@/lib/api/facets";
 import { vacanciesApi } from "@/lib/api/vacancies";
 import { cvApi } from "@/lib/api/cv";
+import { HOUR_S } from "@/lib/time";
 import { readerFrom } from "@/features/vacancy-filters/url-params";
 import { coldKey } from "@/features/vacancy-filters/query-keys";
 import { FeedHero } from "@/app/(feed)/_components/market/FeedHero";
@@ -41,7 +42,7 @@ export const dynamic = "force-dynamic";
 // force-dynamic makes every fetch no-store, so these hourly-changing catalogs hit
 // the ETL each request. Cache them in the Data Cache (the list + ?sample seed
 // below stay live, per-request).
-const CATALOG_TTL = 3600;
+const CATALOG_TTL = HOUR_S;
 const getAggregates = unstable_cache(() => aggregatesApi.get(), ["feed:aggregates"], {
   revalidate: CATALOG_TTL,
 });

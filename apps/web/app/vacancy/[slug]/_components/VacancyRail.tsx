@@ -3,15 +3,12 @@ import Link from "next/link";
 import { ApplyLink } from "@/entities/vacancy/ApplyLink";
 import type { VacancyDto } from "@/lib/api/vacancies";
 import { formatRelative } from "@/lib/format";
+import { MINUTE_MS } from "@/lib/time";
 import { InfoHint } from "@/ui/overlay/InfoHint";
 
 import { FitPanel } from "./FitPanel";
 import { SimilarVacancyCard } from "./SimilarVacancyCard";
 import { VacancyPanel } from "./VacancyPanel";
-
-// The loader stamps loadedAt and updatedAt in the same insert, so a row that was
-// never re-ingested has them milliseconds apart rather than exactly equal.
-const MINUTE_MS = 60_000;
 
 const HUB_LINK =
   "font-mono text-xs text-text-secondary underline-offset-4 transition-colors hover:text-accent hover:underline";
@@ -36,6 +33,8 @@ export function VacancyRail({
 }) {
   const sourceName = vacancy.source.displayName.trim();
   const company = vacancy.company;
+  // The loader stamps loadedAt and updatedAt in the same insert, so a row that was
+  // never re-ingested has them milliseconds apart rather than exactly equal.
   const reposted =
     new Date(vacancy.updatedAt).getTime() - new Date(vacancy.loadedAt).getTime() > MINUTE_MS;
 

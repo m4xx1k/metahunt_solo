@@ -14,6 +14,7 @@ import { vacancyPath } from "@/lib/seo/vacancy-url";
 // in favour of /sitemap/<id>.xml — and that URL is the one already submitted and
 // advertised in robots.txt. ~5k URLs is a tenth of Google's 50k cap; split when
 // the vacancy set actually approaches it.
+export const dynamic = "force-static";
 export const revalidate = 3600;
 
 // Every track the feed serves, from the live tree. The previous hardcoded list of

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { monitoringApi, type IngestStatus } from "@/lib/api/monitoring";
 import { taxonomyApi, type SourceCoverage } from "@/lib/api/taxonomy";
 import { formatCount } from "@/lib/format";
+import { DAY_MS } from "@/lib/time";
 import { StatCard } from "@/ui/data/StatCard";
 import { StatGrid } from "@/ui/data/StatGrid";
 import { PageBody } from "@/ui/layout/PageBody";
@@ -13,11 +14,9 @@ import { SourcesTable, type SourceRow } from "./_components/SourcesTable";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Sources" };
 
-const ONE_DAY_MS = 24 * 3600 * 1000;
-
 export default async function SourcesPage() {
   // eslint-disable-next-line react-hooks/purity -- per-request snapshot in a server component
-  const since = new Date(Date.now() - ONE_DAY_MS).toISOString();
+  const since = new Date(Date.now() - DAY_MS).toISOString();
   const [sources, stats, last24h, coverage] = await Promise.all([
     monitoringApi.sources(),
     monitoringApi.stats(),

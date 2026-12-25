@@ -4,6 +4,7 @@ import { OG_CONTENT_TYPE, OG_SIZE, ogImage } from "@/lib/seo/og";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
+export const dynamic = "force-static";
 export const revalidate = 3600;
 
 export default async function Image() {

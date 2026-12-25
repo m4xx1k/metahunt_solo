@@ -39,7 +39,7 @@ import { VacancySpecRail, type Spec } from "./_components/VacancySpecRail";
 // force-static makes cookies() return empty, which is the correct answer here —
 // this page renders identically for everyone, signed in or not.
 export const dynamic = "force-static";
-export const revalidate = 900;
+export const revalidate = 86400;
 
 const SIMILAR_COUNT = 4;
 
@@ -107,7 +107,7 @@ function clockNow(): number {
 async function loadRoleHubSlug(vacancy: VacancyDto): Promise<string | null> {
   if (!vacancy.role) return null;
   const roles = await facetsApi
-    .roles()
+    .roles({ next: { revalidate } })
     .then((r) => r.roles)
     .catch((): NodeFacet[] => []);
   const match = roles.find((r) => r.name === vacancy.role?.name);

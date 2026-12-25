@@ -2,6 +2,7 @@
 // Source of truth: apps/etl/src/03-discovery/feed/feed.contract.ts.
 // Hand-mirrored per ADR-0005 (no shared libs/contracts/ until 2nd consumer).
 
+import { HOUR_S } from "../time";
 import { apiGet, buildQs } from "./client";
 
 export interface SitemapVacancy {
@@ -33,9 +34,9 @@ export const sitemapApi = {
   vacancies: (postedWithinDays: number, init?: RequestInit) =>
     apiGet<SitemapResponse>(
       `/feed/sitemap${buildQs({ postedWithinDays })}`,
-      init ?? { next: { revalidate: 3600 } },
+      init ?? { next: { revalidate: HOUR_S } },
     ),
 
   companies: (init?: RequestInit) =>
-    apiGet<CompanyFacetsResponse>("/feed/companies", init ?? { next: { revalidate: 3600 } }),
+    apiGet<CompanyFacetsResponse>("/feed/companies", init ?? { next: { revalidate: HOUR_S } }),
 };
