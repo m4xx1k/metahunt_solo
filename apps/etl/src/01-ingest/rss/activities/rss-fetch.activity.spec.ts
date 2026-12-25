@@ -14,9 +14,17 @@ jest.mock("node:fs/promises", () => ({
   readFile: jest.fn(),
 }));
 
+// Delegates to the global fetch mock each test installs.
+jest.mock("undici", () => ({
+  fetch: (...args: unknown[]) => (globalThis.fetch as jest.Mock)(...args),
+  ProxyAgent: jest.fn().mockImplementation(() => ({ close: jest.fn() })),
+}));
+
 import { activityInfo } from "@temporalio/activity";
 
 import { readFile } from "node:fs/promises";
+
+import { ProxyAgent } from "undici";
 
 import { RssFetchActivity } from "./rss-fetch.activity";
 
@@ -68,6 +76,7 @@ const baseSource = {
   displayName: "Djinni",
   baseUrl: "https://djinni.co",
   rssUrl: "https://djinni.co/jobs/rss/",
+  useProxy: false,
   createdAt: new Date(),
 };
 
@@ -88,6 +97,7 @@ describe("RssFetchActivity", () => {
   let activity: RssFetchActivity;
   let mocks: ChainedDbMocks;
   let nodeEnv = "test";
+  let proxyUrl: string | undefined;
 
   async function bootstrap(source: unknown, ingest: unknown) {
     mocks = buildDbMocks(source, ingest);
@@ -96,7 +106,10 @@ describe("RssFetchActivity", () => {
         RssFetchActivity,
         { provide: DRIZZLE, useValue: mocks.db },
         { provide: StorageService, useValue: { upload } },
-        { provide: ConfigService, useValue: { get: () => nodeEnv } },
+        {
+          provide: ConfigService,
+          useValue: { get: (key: string) => (key === "PROXY_URL" ? proxyUrl : nodeEnv) },
+        },
       ],
     }).compile();
     activity = moduleRef.get(RssFetchActivity);
@@ -104,6 +117,8 @@ describe("RssFetchActivity", () => {
 
   beforeEach(() => {
     nodeEnv = "test";
+    proxyUrl = undefined;
+    (ProxyAgent as unknown as jest.Mock).mockClear();
     upload.mockReset().mockResolvedValue(undefined);
     (activityInfo as jest.Mock).mockReturnValue({
       workflowExecution: { runId: WORKFLOW_RUN_ID, workflowId: "wf" },
@@ -124,7 +139,7 @@ describe("RssFetchActivity", () => {
     const result = await activity.fetchAndStore(SOURCE_ID);
 
     expect(result).toBe(INGEST_ID);
-    expect(globalThis.fetch).toHaveBeenCalledWith(baseSource.rssUrl);
+    expect(globalThis.fetch).toHaveBeenCalledWith(baseSource.rssUrl, { dispatcher: undefined });
     expect(readFile).not.toHaveBeenCalled();
     expect(upload).toHaveBeenCalledWith(`rss/${SOURCE_ID}/${INGEST_ID}.xml`, Buffer.from(xml));
     expect(mocks.db.insert).toHaveBeenCalledWith(schema.rssIngests);
@@ -138,6 +153,19 @@ describe("RssFetchActivity", () => {
     );
     expect(mocks.updateSet).toHaveBeenCalledWith({
       payloadStorageKey: `rss/${SOURCE_ID}/${INGEST_ID}.xml`,
+    });
+  });
+
+  it("routes a use_proxy source through PROXY_URL", async () => {
+    proxyUrl = "http://user:pass@proxy.test:823";
+    await bootstrap({ ...baseSource, useProxy: true }, baseIngest);
+    (globalThis.fetch as jest.Mock).mockResolvedValue({ ok: true, text: async () => "<rss/>" });
+
+    await activity.fetchAndStore(SOURCE_ID);
+
+    expect(ProxyAgent).toHaveBeenCalledWith(proxyUrl);
+    expect(globalThis.fetch).toHaveBeenCalledWith(baseSource.rssUrl, {
+      dispatcher: expect.anything(),
     });
   });
 

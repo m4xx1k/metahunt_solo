@@ -6,7 +6,7 @@ export async function seedSources(db: DrizzleDB): Promise<void> {
     .insert(sources)
     .values([
       { code: "djinni", displayName: "Djinni", baseUrl: "https://djinni.co" },
-      { code: "dou", displayName: "DOU", baseUrl: "https://jobs.dou.ua" },
+      { code: "dou", displayName: "DOU", baseUrl: "https://jobs.dou.ua", useProxy: true },
     ])
     .onConflictDoNothing({ target: sources.code });
 }

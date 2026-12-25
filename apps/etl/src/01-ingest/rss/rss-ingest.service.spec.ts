@@ -28,6 +28,7 @@ const remoteSource: Source = {
   displayName: "Djinni",
   baseUrl: "https://djinni.co",
   rssUrl: "https://djinni.co/jobs/rss/",
+  useProxy: false,
   createdAt: new Date(),
 };
 
@@ -37,6 +38,7 @@ const localSource: Source = {
   displayName: "DOU",
   baseUrl: "https://dou.ua",
   rssUrl: null,
+  useProxy: false,
   createdAt: new Date(),
 };
 

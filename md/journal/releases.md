@@ -6,6 +6,12 @@ Format: group by date, short bullets inside. If a bullet has bigger context, lin
 
 ---
 
+## 2026-12-26
+
+- **DOU ingest goes through a residential proxy** (`feat/rss-proxy`). Since 2026-11-23 Cloudflare has answered every Railway fetch of `jobs.dou.ua/vacancies/feeds/` with a 403 challenge: it blocks datacenter IPs, and Webshare's datacenter proxies were blocked the same way, while a residential Ukrainian exit (DataImpulse) returns the full feed. `sources.use_proxy` (migration 0062, on for DOU) marks which sources take the proxy; `PROXY_URL` holds the credentials, so they stay out of the database. Only the RSS request is proxied, so DB, S3 and Telegram traffic do not spend paid gigabytes (~50–180 MB/month for DOU). Without `PROXY_URL` the fetch goes direct, which keeps local dev unchanged.
+
+---
+
 ## 2026-10-08
 
 - **Prometheus + Grafana observability stack deployed to production and local compose**

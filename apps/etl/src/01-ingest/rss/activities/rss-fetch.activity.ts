@@ -1,12 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { Injectable, Inject } from "@nestjs/common";
+import { Injectable, Inject, OnModuleDestroy } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 
 import { activityInfo, ApplicationFailure } from "@temporalio/activity";
 import { eq } from "drizzle-orm";
 import { Activity, ActivityMethod } from "nestjs-temporal-core";
+import { fetch, ProxyAgent } from "undici";
 
 import { DRIZZLE, schema } from "@metahunt/database";
 import type { DrizzleDB } from "@metahunt/database";
@@ -15,7 +16,9 @@ import { StorageService } from "../../../platform/storage/storage.service";
 
 @Injectable()
 @Activity()
-export class RssFetchActivity {
+export class RssFetchActivity implements OnModuleDestroy {
+  private proxyAgent?: ProxyAgent;
+
   constructor(
     @Inject(DRIZZLE) private readonly db: DrizzleDB,
     private readonly storage: StorageService,
@@ -24,6 +27,19 @@ export class RssFetchActivity {
 
   private isProduction(): boolean {
     return this.config.get<string>("NODE_ENV") === "production";
+  }
+
+  async onModuleDestroy(): Promise<void> {
+    await this.proxyAgent?.close();
+  }
+
+  // No PROXY_URL (local dev) means a direct fetch, even for use_proxy sources.
+  private getProxyAgent(): ProxyAgent | undefined {
+    if (this.proxyAgent) return this.proxyAgent;
+    const proxyUrl = this.config.get<string>("PROXY_URL");
+    if (!proxyUrl) return undefined;
+    this.proxyAgent = new ProxyAgent(proxyUrl);
+    return this.proxyAgent;
   }
 
   private async readFallbackRss(sourceCode: string): Promise<string> {
@@ -48,8 +64,9 @@ export class RssFetchActivity {
     );
   }
 
-  private async fetchRemoteRss(url: string): Promise<string> {
-    const response = await fetch(url);
+  private async fetchRemoteRss(url: string, useProxy: boolean): Promise<string> {
+    const dispatcher = useProxy ? this.getProxyAgent() : undefined;
+    const response = await fetch(url, { dispatcher });
     if (response.ok) return response.text();
 
     const message = `RSS fetch failed with HTTP ${response.status} for ${url}`;
@@ -64,7 +81,11 @@ export class RssFetchActivity {
     throw new Error(message);
   }
 
-  private async loadSourceXml(source: { code: string; rssUrl: string | null }): Promise<string> {
+  private async loadSourceXml(source: {
+    code: string;
+    rssUrl: string | null;
+    useProxy: boolean;
+  }): Promise<string> {
     if (this.isProduction()) {
       if (!source.rssUrl) {
         throw ApplicationFailure.nonRetryable(
@@ -72,13 +93,13 @@ export class RssFetchActivity {
           "RssSourceConfigurationError",
         );
       }
-      return this.fetchRemoteRss(source.rssUrl);
+      return this.fetchRemoteRss(source.rssUrl, source.useProxy);
     }
 
     if (!source.rssUrl) return this.readFallbackRss(source.code);
 
     try {
-      return await this.fetchRemoteRss(source.rssUrl);
+      return await this.fetchRemoteRss(source.rssUrl, source.useProxy);
     } catch {
       return this.readFallbackRss(source.code);
     }

@@ -116,6 +116,7 @@ not cross-stage DI — which keeps each stage independently extractable later.
 - In server environments (Railway), there is no `.env` file — `dotenv` silently no-ops and process-level env from the platform takes over. Same code path.
 - Temporal: `TEMPORAL_API_KEY` empty → plaintext to `localhost:7233` (local). `TEMPORAL_API_KEY` set → automatic `tls: true` + API-key auth (Temporal Cloud). `TEMPORAL_MAX_CONCURRENT_ACTIVITIES` bounds activity execution across the worker (default 10, range 1–100).
 - RSS schedule: `RSS_INGEST_INTERVAL_HOURS` (default 1, range 1..16) controls how often the daily ingest fires inside the 06:00–22:00 Europe/Kyiv window. The schedule is owned by Temporal Server, not Nest's `@Cron` — installed at app boot, survives restarts, manageable from the Temporal UI.
+- RSS proxy: sources with `use_proxy = true` (DOU) are fetched through `PROXY_URL` via an undici `ProxyAgent`; every other request (DB, S3, Telegram) stays direct. No `PROXY_URL` → direct fetch.
 - LLM extraction off by default (`EXTRACTOR_PROVIDER=placeholder` → `PlaceholderVacancyExtractor`). Set `EXTRACTOR_PROVIDER=baml` + `OPENAI_API_KEY` to enable real extraction.
 
 ## Local infra (docker-compose)
