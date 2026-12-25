@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>node_tech_meta</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; color: #222; background: #fff; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; position: sticky; top: 0; background: #fff; padding: 8px 0; }
+  input, select { font: inherit; padding: 4px 6px; }
+  input[type=search] { min-width: 220px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #eee; white-space: nowrap; }
+  th { cursor: pointer; user-select: none; background: #f6f6f6; position: sticky; top: 48px; }
+  td.mono { font-family: ui-monospace, monospace; font-size: 12px; color: #777; }
+  #count { color: #666; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <input type="search" id="q" placeholder="search name / slug / stack">
+  <select id="category"><option value="">category: all</option></select>
+  <select id="stack"><option value="">stack: all</option></select>
+  <select id="kind"><option value="">kind: all</option></select>
+  <select id="status"><option value="">status: all</option></select>
+  <label><input type="checkbox" id="core"> core</label>
+  <label><input type="checkbox" id="generic"> generic</label>
+  <span id="count"></span>
+</div>
+<table>
+  <thead><tr id="head"></tr></thead>
+  <tbody id="body"></tbody>
+</table>
+<script>
+const COLS = ["name", "slug", "category", "stack", "kind", "status", "is_core", "generic", "classified_at", "node_id"];
+const FILTERS = ["category", "stack", "kind", "status"];
+const $ = (id) => document.getElementById(id);
+let rows = [], sortKey = "name", sortDir = 1;
+
+fetch("node_meta_tech.json").then((r) => r.json()).then((data) => {
+  rows = data.rows;
+  document.title = `node_tech_meta · ${data.count} · ${data.exported_at.slice(0, 10)}`;
+  for (const f of FILTERS) {
+    const values = [...new Set(rows.map((r) => r[f] ?? "(null)"))].sort();
+    for (const v of values) $(f).add(new Option(v, v));
+  }
+  $("head").innerHTML = COLS.map((c) => `<th data-k="${c}">${c}</th>`).join("");
+  $("head").onclick = (e) => {
+    const k = e.target.dataset.k;
+    if (!k) return;
+    sortDir = k === sortKey ? -sortDir : 1;
+    sortKey = k;
+    render();
+  };
+  for (const id of ["q", "core", "generic", ...FILTERS]) $(id).oninput = render;
+  render();
+}).catch((e) => { $("count").textContent = "failed to load JSON: " + e; });
+
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const list = rows.filter((r) =>
+    (!q || [r.name, r.slug, r.stack].some((v) => v && v.toLowerCase().includes(q))) &&
+    FILTERS.every((f) => !$(f).value || (r[f] ?? "(null)") === $(f).value) &&
+    (!$("core").checked || r.is_core) &&
+    (!$("generic").checked || r.generic)
+  ).sort((a, b) => String(a[sortKey] ?? "").localeCompare(String(b[sortKey] ?? ""), undefined, { numeric: true }) * sortDir);
+  $("count").textContent = `${list.length} / ${rows.length}`;
+  const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  $("body").innerHTML = list.map((r) => "<tr>" + COLS.map((c) =>
+    `<td${c === "node_id" || c === "classified_at" ? ' class="mono"' : ""}>${esc(c === "classified_at" ? r[c]?.slice(0, 10) : r[c])}</td>`
+  ).join("") + "</tr>").join("");
+}
+</script>
+</body>
+</html>
