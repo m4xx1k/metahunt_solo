@@ -30,6 +30,8 @@ Edit only these — Railway UI is read-only mirror.
 
 **Observability** — `METRICS_TOKEN=<secret>` (static bearer token required by `MetricsAuthGuard` in production; fails closed if unset).
 
+**RSS proxy** — `PROXY_URL=http://user:pass@host:port` (residential, DataImpulse). Used only for sources with `sources.use_proxy = true` (DOU: Cloudflare 403s Railway's datacenter IPs since 2026-11-23). Unset → direct fetch.
+
 **Optional** — `PORT` (Railway injects), `LLM_EXTRACTION_ENABLED=false` for v1.
 
 **Logging** — `BAML_LOG=OFF` in prod. Defaults (INFO/WARN) dump the full prompt + raw LLM response on every call/error, which torches Railway's log quota fast. The extractor wrapper still re-throws a one-line error so Temporal logs the failure reason; flip to `DEBUG` locally if you need prompt drift visibility.

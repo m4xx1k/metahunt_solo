@@ -102,6 +102,12 @@ export function validateEnv(config: RawEnv): RawEnv {
   const storageRegion = asString(config.STORAGE_REGION) ?? "us-east-1";
   assertUrl("STORAGE_ENDPOINT", storageEndpoint);
 
+  const proxyUrl = asString(config.PROXY_URL) || undefined;
+  // Not assertUrl: its error echoes the value, and this one carries credentials.
+  if (proxyUrl && !URL.canParse(proxyUrl)) {
+    throw new Error("PROXY_URL must be a valid URL (http://user:pass@host:port)");
+  }
+
   const openaiApiKey = asString(config.OPENAI_API_KEY) ?? "";
   const openaiModel = asString(config.OPENAI_MODEL) ?? "gpt-4o-mini";
 
@@ -211,6 +217,7 @@ export function validateEnv(config: RawEnv): RawEnv {
     STORAGE_ACCESS_KEY: storageAccessKey,
     STORAGE_SECRET_KEY: storageSecretKey,
     STORAGE_REGION: storageRegion,
+    PROXY_URL: proxyUrl,
     OPENAI_API_KEY: openaiApiKey,
     OPENAI_MODEL: openaiModel,
     EXTRACTOR_PROVIDER: extractorProvider,
