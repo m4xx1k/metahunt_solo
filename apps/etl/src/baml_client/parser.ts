@@ -43,14 +43,37 @@ import type {
   ExtractedLocation,
   ExtractedVacancy,
   ExtractedVacancyRequirementsV2,
+  ParsedResume,
   RequirementPriority,
   RequirementsV2Role,
+  ResumeCertificationDraft,
+  ResumeContactDraft,
+  ResumeContactType,
+  ResumeDate,
+  ResumeEdit,
+  ResumeEditOp,
+  ResumeEducationDraft,
+  ResumeEntryDraft,
+  ResumeExperienceDraft,
+  ResumeLanguageDraft,
+  ResumeLanguageLevel,
+  ResumeOtherSection,
+  ResumePeriod,
+  ResumeProjectDraft,
+  ResumeReview,
+  ResumeReviewKind,
+  ResumeSectionKind,
+  ResumeSkillGroupDraft,
+  ResumeSuggestion,
+  ResumeWorkFormat,
   Salary,
   Seniority,
   SkillCategory,
   SkillRequirement,
   SkillToClassify,
   Skills,
+  SuggestionCategory,
+  SuggestionSeverity,
   VacancyRequirementV2,
   WorkFormat,
 } from "./types";
@@ -189,6 +212,70 @@ export class LlmResponseParser {
       throw toBamlError(error);
     }
   }
+
+  ParseResume(
+    llmResponse: string,
+    __baml_options__?: {
+      tb?: TypeBuilder;
+      clientRegistry?: ClientRegistry;
+      env?: Record<string, string | undefined>;
+    },
+  ): types.ParsedResume {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+      return this.runtime.parseLlmResponse(
+        "ParseResume",
+        llmResponse,
+        false,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        __env__,
+      ) as types.ParsedResume;
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+
+  ReviewResume(
+    llmResponse: string,
+    __baml_options__?: {
+      tb?: TypeBuilder;
+      clientRegistry?: ClientRegistry;
+      env?: Record<string, string | undefined>;
+    },
+  ): types.ResumeReview {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+      return this.runtime.parseLlmResponse(
+        "ReviewResume",
+        llmResponse,
+        false,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        __env__,
+      ) as types.ResumeReview;
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
 }
 
 export class LlmStreamParser {
@@ -320,6 +407,70 @@ export class LlmStreamParser {
         __baml_options__?.clientRegistry,
         __env__,
       ) as partial_types.ExtractedVacancyRequirementsV2;
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+
+  ParseResume(
+    llmResponse: string,
+    __baml_options__?: {
+      tb?: TypeBuilder;
+      clientRegistry?: ClientRegistry;
+      env?: Record<string, string | undefined>;
+    },
+  ): partial_types.ParsedResume {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+      return this.runtime.parseLlmResponse(
+        "ParseResume",
+        llmResponse,
+        true,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        __env__,
+      ) as partial_types.ParsedResume;
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+
+  ReviewResume(
+    llmResponse: string,
+    __baml_options__?: {
+      tb?: TypeBuilder;
+      clientRegistry?: ClientRegistry;
+      env?: Record<string, string | undefined>;
+    },
+  ): partial_types.ResumeReview {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+      return this.runtime.parseLlmResponse(
+        "ReviewResume",
+        llmResponse,
+        true,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        __env__,
+      ) as partial_types.ResumeReview;
     } catch (error) {
       throw toBamlError(error);
     }

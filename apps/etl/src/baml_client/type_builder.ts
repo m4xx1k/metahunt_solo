@@ -71,6 +71,91 @@ export default class TypeBuilder {
     "role" | "isTech" | "seniority" | "requirements"
   >;
 
+  ParsedResume: ClassViewer<
+    "ParsedResume",
+    | "isResume"
+    | "sourceLanguage"
+    | "name"
+    | "headline"
+    | "summary"
+    | "city"
+    | "country"
+    | "contacts"
+    | "experience"
+    | "projects"
+    | "education"
+    | "skillGroups"
+    | "certifications"
+    | "languages"
+    | "other"
+    | "sectionOrder"
+  >;
+
+  ResumeCertificationDraft: ClassViewer<
+    "ResumeCertificationDraft",
+    "name" | "issuer" | "issuedOn" | "url"
+  >;
+
+  ResumeContactDraft: ClassViewer<"ResumeContactDraft", "type" | "value">;
+
+  ResumeDate: ClassViewer<"ResumeDate", "year" | "month">;
+
+  ResumeEdit: ClassViewer<
+    "ResumeEdit",
+    "op" | "target" | "field" | "from" | "to" | "parent" | "after" | "value"
+  >;
+
+  ResumeEducationDraft: ClassViewer<
+    "ResumeEducationDraft",
+    "institution" | "degree" | "field" | "period" | "grade" | "bullets"
+  >;
+
+  ResumeEntryDraft: ClassViewer<
+    "ResumeEntryDraft",
+    "title" | "subtitle" | "period" | "url" | "bullets"
+  >;
+
+  ResumeExperienceDraft: ClassViewer<
+    "ResumeExperienceDraft",
+    | "organization"
+    | "organizationUrl"
+    | "role"
+    | "employmentType"
+    | "location"
+    | "workFormat"
+    | "period"
+    | "context"
+    | "stack"
+    | "bullets"
+  >;
+
+  ResumeLanguageDraft: ClassViewer<"ResumeLanguageDraft", "language" | "level">;
+
+  ResumeOtherSection: ClassViewer<"ResumeOtherSection", "kind" | "title" | "items">;
+
+  ResumePeriod: ClassViewer<"ResumePeriod", "start" | "end" | "ongoing">;
+
+  ResumeProjectDraft: ClassViewer<
+    "ResumeProjectDraft",
+    "name" | "role" | "url" | "period" | "context" | "stack" | "bullets"
+  >;
+
+  ResumeReview: ClassViewer<"ResumeReview", "score" | "summary" | "suggestions">;
+
+  ResumeSkillGroupDraft: ClassViewer<"ResumeSkillGroupDraft", "name" | "skills">;
+
+  ResumeSuggestion: ClassViewer<
+    "ResumeSuggestion",
+    | "evidence"
+    | "rationale"
+    | "title"
+    | "category"
+    | "severity"
+    | "confidence"
+    | "needsInput"
+    | "edits"
+  >;
+
   Salary: ClassViewer<"Salary", "min" | "max" | "currency">;
 
   SkillRequirement: ClassViewer<"SkillRequirement", "anyOf">;
@@ -134,6 +219,39 @@ export default class TypeBuilder {
     | "WEB_CMS_ENGINEER"
   >;
 
+  ResumeContactType: EnumViewer<
+    "ResumeContactType",
+    "EMAIL" | "PHONE" | "TELEGRAM" | "LINKEDIN" | "GITHUB" | "WEBSITE" | "PORTFOLIO" | "OTHER"
+  >;
+
+  ResumeEditOp: EnumViewer<
+    "ResumeEditOp",
+    "SET" | "INSERT_BULLET" | "INSERT_SKILL" | "REMOVE" | "HIDE" | "SHOW" | "MOVE"
+  >;
+
+  ResumeLanguageLevel: EnumViewer<
+    "ResumeLanguageLevel",
+    "A1" | "A2" | "B1" | "B2" | "C1" | "C2" | "NATIVE"
+  >;
+
+  ResumeReviewKind: EnumViewer<"ResumeReviewKind", "AUDIT" | "TAILOR" | "CONDENSE">;
+
+  ResumeSectionKind: EnumViewer<
+    "ResumeSectionKind",
+    | "EXPERIENCE"
+    | "PROJECTS"
+    | "EDUCATION"
+    | "SKILLS"
+    | "CERTIFICATIONS"
+    | "LANGUAGES"
+    | "AWARDS"
+    | "PUBLICATIONS"
+    | "VOLUNTEERING"
+    | "CUSTOM"
+  >;
+
+  ResumeWorkFormat: EnumViewer<"ResumeWorkFormat", "REMOTE" | "OFFICE" | "HYBRID">;
+
   Seniority: EnumViewer<
     "Seniority",
     "INTERN" | "JUNIOR" | "MIDDLE" | "SENIOR" | "LEAD" | "PRINCIPAL" | "C_LEVEL"
@@ -143,6 +261,23 @@ export default class TypeBuilder {
     "SkillCategory",
     "LANGUAGE" | "FRAMEWORK" | "LIBRARY" | "DATASTORE" | "CLOUD" | "TOOL" | "PRACTICE" | "SOFT"
   >;
+
+  SuggestionCategory: EnumViewer<
+    "SuggestionCategory",
+    | "WORDING"
+    | "IMPACT"
+    | "KEYWORDS"
+    | "SKILLS"
+    | "RELEVANCE"
+    | "STRUCTURE"
+    | "LENGTH"
+    | "CONSISTENCY"
+    | "COMPLETENESS"
+    | "READABILITY"
+    | "GRAMMAR"
+  >;
+
+  SuggestionSeverity: EnumViewer<"SuggestionSeverity", "CRITICAL" | "MAJOR" | "MINOR">;
 
   WorkFormat: EnumViewer<"WorkFormat", "REMOTE" | "OFFICE" | "HYBRID">;
 
@@ -155,6 +290,21 @@ export default class TypeBuilder {
         "ExtractedLocation",
         "ExtractedVacancy",
         "ExtractedVacancyRequirementsV2",
+        "ParsedResume",
+        "ResumeCertificationDraft",
+        "ResumeContactDraft",
+        "ResumeDate",
+        "ResumeEdit",
+        "ResumeEducationDraft",
+        "ResumeEntryDraft",
+        "ResumeExperienceDraft",
+        "ResumeLanguageDraft",
+        "ResumeOtherSection",
+        "ResumePeriod",
+        "ResumeProjectDraft",
+        "ResumeReview",
+        "ResumeSkillGroupDraft",
+        "ResumeSuggestion",
         "Salary",
         "SkillRequirement",
         "SkillToClassify",
@@ -168,8 +318,16 @@ export default class TypeBuilder {
         "EnglishLevel",
         "RequirementPriority",
         "RequirementsV2Role",
+        "ResumeContactType",
+        "ResumeEditOp",
+        "ResumeLanguageLevel",
+        "ResumeReviewKind",
+        "ResumeSectionKind",
+        "ResumeWorkFormat",
         "Seniority",
         "SkillCategory",
+        "SuggestionCategory",
+        "SuggestionSeverity",
         "WorkFormat",
       ]),
       runtime: DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIME,
@@ -218,6 +376,108 @@ export default class TypeBuilder {
       "isTech",
       "seniority",
       "requirements",
+    ]);
+
+    this.ParsedResume = this.tb.classViewer("ParsedResume", [
+      "isResume",
+      "sourceLanguage",
+      "name",
+      "headline",
+      "summary",
+      "city",
+      "country",
+      "contacts",
+      "experience",
+      "projects",
+      "education",
+      "skillGroups",
+      "certifications",
+      "languages",
+      "other",
+      "sectionOrder",
+    ]);
+
+    this.ResumeCertificationDraft = this.tb.classViewer("ResumeCertificationDraft", [
+      "name",
+      "issuer",
+      "issuedOn",
+      "url",
+    ]);
+
+    this.ResumeContactDraft = this.tb.classViewer("ResumeContactDraft", ["type", "value"]);
+
+    this.ResumeDate = this.tb.classViewer("ResumeDate", ["year", "month"]);
+
+    this.ResumeEdit = this.tb.classViewer("ResumeEdit", [
+      "op",
+      "target",
+      "field",
+      "from",
+      "to",
+      "parent",
+      "after",
+      "value",
+    ]);
+
+    this.ResumeEducationDraft = this.tb.classViewer("ResumeEducationDraft", [
+      "institution",
+      "degree",
+      "field",
+      "period",
+      "grade",
+      "bullets",
+    ]);
+
+    this.ResumeEntryDraft = this.tb.classViewer("ResumeEntryDraft", [
+      "title",
+      "subtitle",
+      "period",
+      "url",
+      "bullets",
+    ]);
+
+    this.ResumeExperienceDraft = this.tb.classViewer("ResumeExperienceDraft", [
+      "organization",
+      "organizationUrl",
+      "role",
+      "employmentType",
+      "location",
+      "workFormat",
+      "period",
+      "context",
+      "stack",
+      "bullets",
+    ]);
+
+    this.ResumeLanguageDraft = this.tb.classViewer("ResumeLanguageDraft", ["language", "level"]);
+
+    this.ResumeOtherSection = this.tb.classViewer("ResumeOtherSection", ["kind", "title", "items"]);
+
+    this.ResumePeriod = this.tb.classViewer("ResumePeriod", ["start", "end", "ongoing"]);
+
+    this.ResumeProjectDraft = this.tb.classViewer("ResumeProjectDraft", [
+      "name",
+      "role",
+      "url",
+      "period",
+      "context",
+      "stack",
+      "bullets",
+    ]);
+
+    this.ResumeReview = this.tb.classViewer("ResumeReview", ["score", "summary", "suggestions"]);
+
+    this.ResumeSkillGroupDraft = this.tb.classViewer("ResumeSkillGroupDraft", ["name", "skills"]);
+
+    this.ResumeSuggestion = this.tb.classViewer("ResumeSuggestion", [
+      "evidence",
+      "rationale",
+      "title",
+      "category",
+      "severity",
+      "confidence",
+      "needsInput",
+      "edits",
     ]);
 
     this.Salary = this.tb.classViewer("Salary", ["min", "max", "currency"]);
@@ -291,6 +551,54 @@ export default class TypeBuilder {
       "WEB_CMS_ENGINEER",
     ]);
 
+    this.ResumeContactType = this.tb.enumViewer("ResumeContactType", [
+      "EMAIL",
+      "PHONE",
+      "TELEGRAM",
+      "LINKEDIN",
+      "GITHUB",
+      "WEBSITE",
+      "PORTFOLIO",
+      "OTHER",
+    ]);
+
+    this.ResumeEditOp = this.tb.enumViewer("ResumeEditOp", [
+      "SET",
+      "INSERT_BULLET",
+      "INSERT_SKILL",
+      "REMOVE",
+      "HIDE",
+      "SHOW",
+      "MOVE",
+    ]);
+
+    this.ResumeLanguageLevel = this.tb.enumViewer("ResumeLanguageLevel", [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1",
+      "C2",
+      "NATIVE",
+    ]);
+
+    this.ResumeReviewKind = this.tb.enumViewer("ResumeReviewKind", ["AUDIT", "TAILOR", "CONDENSE"]);
+
+    this.ResumeSectionKind = this.tb.enumViewer("ResumeSectionKind", [
+      "EXPERIENCE",
+      "PROJECTS",
+      "EDUCATION",
+      "SKILLS",
+      "CERTIFICATIONS",
+      "LANGUAGES",
+      "AWARDS",
+      "PUBLICATIONS",
+      "VOLUNTEERING",
+      "CUSTOM",
+    ]);
+
+    this.ResumeWorkFormat = this.tb.enumViewer("ResumeWorkFormat", ["REMOTE", "OFFICE", "HYBRID"]);
+
     this.Seniority = this.tb.enumViewer("Seniority", [
       "INTERN",
       "JUNIOR",
@@ -310,6 +618,26 @@ export default class TypeBuilder {
       "TOOL",
       "PRACTICE",
       "SOFT",
+    ]);
+
+    this.SuggestionCategory = this.tb.enumViewer("SuggestionCategory", [
+      "WORDING",
+      "IMPACT",
+      "KEYWORDS",
+      "SKILLS",
+      "RELEVANCE",
+      "STRUCTURE",
+      "LENGTH",
+      "CONSISTENCY",
+      "COMPLETENESS",
+      "READABILITY",
+      "GRAMMAR",
+    ]);
+
+    this.SuggestionSeverity = this.tb.enumViewer("SuggestionSeverity", [
+      "CRITICAL",
+      "MAJOR",
+      "MINOR",
     ]);
 
     this.WorkFormat = this.tb.enumViewer("WorkFormat", ["REMOTE", "OFFICE", "HYBRID"]);

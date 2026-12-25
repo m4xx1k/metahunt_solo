@@ -6,8 +6,7 @@ const PDF_MAGIC = "%PDF-";
 
 // Uploaded CV -> plain text. Trust file CONTENT, not the client-declared MIME:
 // sniff the PDF magic header, else require a NUL-free (i.e. text) buffer.
-export async function extractText(file: Express.Multer.File): Promise<string> {
-  const buf = file.buffer;
+export async function extractText(buf: Buffer): Promise<string> {
   if (buf.subarray(0, PDF_MAGIC.length).toString("latin1") === PDF_MAGIC) {
     const pdf = await getDocumentProxy(new Uint8Array(buf));
     const { text } = await pdfExtractText(pdf, { mergePages: true });

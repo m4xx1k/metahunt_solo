@@ -115,6 +115,62 @@ export enum RequirementsV2Role {
   WEB_CMS_ENGINEER = "WEB_CMS_ENGINEER",
 }
 
+export enum ResumeContactType {
+  EMAIL = "EMAIL",
+  PHONE = "PHONE",
+  TELEGRAM = "TELEGRAM",
+  LINKEDIN = "LINKEDIN",
+  GITHUB = "GITHUB",
+  WEBSITE = "WEBSITE",
+  PORTFOLIO = "PORTFOLIO",
+  OTHER = "OTHER",
+}
+
+export enum ResumeEditOp {
+  SET = "SET",
+  INSERT_BULLET = "INSERT_BULLET",
+  INSERT_SKILL = "INSERT_SKILL",
+  REMOVE = "REMOVE",
+  HIDE = "HIDE",
+  SHOW = "SHOW",
+  MOVE = "MOVE",
+}
+
+export enum ResumeLanguageLevel {
+  A1 = "A1",
+  A2 = "A2",
+  B1 = "B1",
+  B2 = "B2",
+  C1 = "C1",
+  C2 = "C2",
+  NATIVE = "NATIVE",
+}
+
+export enum ResumeReviewKind {
+  AUDIT = "AUDIT",
+  TAILOR = "TAILOR",
+  CONDENSE = "CONDENSE",
+}
+
+export enum ResumeSectionKind {
+  EXPERIENCE = "EXPERIENCE",
+  PROJECTS = "PROJECTS",
+  EDUCATION = "EDUCATION",
+  SKILLS = "SKILLS",
+  CERTIFICATIONS = "CERTIFICATIONS",
+  LANGUAGES = "LANGUAGES",
+  AWARDS = "AWARDS",
+  PUBLICATIONS = "PUBLICATIONS",
+  VOLUNTEERING = "VOLUNTEERING",
+  CUSTOM = "CUSTOM",
+}
+
+export enum ResumeWorkFormat {
+  REMOTE = "REMOTE",
+  OFFICE = "OFFICE",
+  HYBRID = "HYBRID",
+}
+
 export enum Seniority {
   INTERN = "INTERN",
   JUNIOR = "JUNIOR",
@@ -134,6 +190,26 @@ export enum SkillCategory {
   TOOL = "TOOL",
   PRACTICE = "PRACTICE",
   SOFT = "SOFT",
+}
+
+export enum SuggestionCategory {
+  WORDING = "WORDING",
+  IMPACT = "IMPACT",
+  KEYWORDS = "KEYWORDS",
+  SKILLS = "SKILLS",
+  RELEVANCE = "RELEVANCE",
+  STRUCTURE = "STRUCTURE",
+  LENGTH = "LENGTH",
+  CONSISTENCY = "CONSISTENCY",
+  COMPLETENESS = "COMPLETENESS",
+  READABILITY = "READABILITY",
+  GRAMMAR = "GRAMMAR",
+}
+
+export enum SuggestionSeverity {
+  CRITICAL = "CRITICAL",
+  MAJOR = "MAJOR",
+  MINOR = "MINOR",
 }
 
 export enum WorkFormat {
@@ -191,6 +267,132 @@ export interface ExtractedVacancyRequirementsV2 {
   isTech: boolean;
   seniority?: Seniority | null;
   requirements: VacancyRequirementV2[];
+}
+
+export interface ParsedResume {
+  isResume: boolean;
+  sourceLanguage: string;
+  name: string;
+  headline: string;
+  summary?: string | null;
+  city?: string | null;
+  country?: string | null;
+  contacts: ResumeContactDraft[];
+  experience: ResumeExperienceDraft[];
+  projects: ResumeProjectDraft[];
+  education: ResumeEducationDraft[];
+  skillGroups: ResumeSkillGroupDraft[];
+  certifications: ResumeCertificationDraft[];
+  languages: ResumeLanguageDraft[];
+  other: ResumeOtherSection[];
+  sectionOrder: ResumeSectionKind[];
+}
+
+export interface ResumeCertificationDraft {
+  name: string;
+  issuer?: string | null;
+  issuedOn?: ResumeDate | null;
+  url?: string | null;
+}
+
+export interface ResumeContactDraft {
+  type: ResumeContactType;
+  value: string;
+}
+
+export interface ResumeDate {
+  year: number;
+  month?: number | null;
+}
+
+export interface ResumeEdit {
+  op: ResumeEditOp;
+  target?: string | null;
+  field?: string | null;
+  from?: string | null;
+  to?: string | null;
+  parent?: string | null;
+  after?: string | null;
+  value?: string | null;
+}
+
+export interface ResumeEducationDraft {
+  institution: string;
+  degree?: string | null;
+  field?: string | null;
+  period?: ResumePeriod | null;
+  grade?: string | null;
+  bullets: string[];
+}
+
+export interface ResumeEntryDraft {
+  title: string;
+  subtitle?: string | null;
+  period?: ResumePeriod | null;
+  url?: string | null;
+  bullets: string[];
+}
+
+export interface ResumeExperienceDraft {
+  organization: string;
+  organizationUrl?: string | null;
+  role: string;
+  employmentType?: string | null;
+  location?: string | null;
+  workFormat?: ResumeWorkFormat | null;
+  period: ResumePeriod;
+  context?: string | null;
+  stack: string[];
+  bullets: string[];
+}
+
+export interface ResumeLanguageDraft {
+  language: string;
+  level: ResumeLanguageLevel;
+}
+
+export interface ResumeOtherSection {
+  kind: ResumeSectionKind;
+  title: string;
+  items: ResumeEntryDraft[];
+}
+
+export interface ResumePeriod {
+  start?: ResumeDate | null;
+  end?: ResumeDate | null;
+  ongoing: boolean;
+}
+
+export interface ResumeProjectDraft {
+  name: string;
+  role?: string | null;
+  url?: string | null;
+  period?: ResumePeriod | null;
+  context?: string | null;
+  stack: string[];
+  bullets: string[];
+}
+
+export interface ResumeReview {
+  score?: number | null;
+  summary: string;
+  suggestions: ResumeSuggestion[];
+}
+
+export interface ResumeSkillGroupDraft {
+  name: string;
+  skills: string[];
+}
+
+export interface ResumeSuggestion {
+  evidence: string;
+  rationale: string;
+  title: string;
+  category: SuggestionCategory;
+  severity: SuggestionSeverity;
+  confidence: number;
+  needsInput: boolean;
+  edits: ResumeEdit[];
 }
 
 export interface Salary {

@@ -54,7 +54,7 @@ cp ../metahunt_solo/.env .env                        # then edit, below
 `.env` edits in the worktree — print the target before any migration:
 
 ```
-DATABASE_URL=postgresql://metahunt:metahunt@localhost:54323/metahunt_resume
+DATABASE_URL=<main .env value with the database name changed to metahunt_resume>
 PORT=3100
 WEB_BASE_URL=http://localhost:4100
 NEXT_PUBLIC_API_URL=http://localhost:3100
@@ -80,6 +80,20 @@ output goes to `.private/resume-evals/` — never into the repo.
 - One template (`classic`, ported from `cv/l3/styles/onepage.typ` to `json()` + sections).
 - Plain web UI: forms, no drag-and-drop, PDF preview in an iframe refreshed after save.
 - No throttles, no `llm_spend` view, no privacy copy changes (nothing is public).
+
+### Stage A — quality spike first (decided 2026-09-26)
+
+Answer "does tailoring produce a CV the owner would send?" before building storage, API or
+UI. No migration, no web; the local DB copy is read-only (vacancies + taxonomy).
+
+- [x] A0 — `pnpm install`, `.env` (`RESUME_MODEL=gpt-5.6-sol`), `metahunt_resume` DB copy (`pg_dump | pg_restore` — `createdb -T` fails while the main etl holds a connection)
+- [x] A1 — `@metahunt/resume`: content zod, ids, `applyChanges`/`applySuggestion` + `OUTDATED` tests (`diff` waits for Stage B)
+- [x] A2 — BAML `ResumeClient`, `ParseResume`, `ReviewResume` (`TAILOR` + `AUDIT`), deterministic `ReviewContext` (skill coverage via taxonomy)
+- [x] A3 — typst `classic` template from `onepage.typ`, data via `json(sys.inputs.data)`
+- [x] A4 — `pnpm resume:try tailor <cv.pdf> <vacancyId|jd.txt|url>` → `.private/resume-evals/<run>/`: `master.json`, `master.pdf`, `suggestions.md` (confidence, evidence, before/after), `tailored.pdf` (all ≥ 0.7 applied), `usage.json`
+- [ ] A5 — owner's CV × 3–5 vacancies + fixtures from `~/solo/cv/cv-n-skills/` → go / no-go
+
+Go → Stage B = L3–L9 below; A1–A3 code is reused as is. No-go → iterate prompts, not infrastructure.
 
 ### Steps (≈ two focused days)
 
@@ -120,6 +134,8 @@ retire `user_cvs`); re-import as reviewable changes; more templates and live pre
 `VARIANT` resumes.
 
 ## Decisions
+
+- 2026-09-26 — Phase L reordered: Stage A (CLI quality spike, no DB/UI) before L3–L9; vacancy input = DB id or pasted text/URL; output judged from files.
 
 - 2026-09-26 — no `VARIANT` in v1; one live tailored resume per vacancy; OpenAI through
   `RESUME_MODEL`; master stored in English; payment is a separate initiative.

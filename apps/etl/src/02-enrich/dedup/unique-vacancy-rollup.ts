@@ -1,5 +1,6 @@
-import { sql, type SQL } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
+import { uuidArray } from "../../platform/shared/sql";
 import type { Executor } from "../loader/repositories/executor";
 
 /**
@@ -67,9 +68,4 @@ export async function repairUniqueVacancies(
     ) members
     WHERE u.id = members.group_id
   `);
-}
-
-/** One bound `uuid[]` parameter, so a full-corpus id list never hits the bind-parameter limit. */
-export function uuidArray(ids: readonly string[]): SQL {
-  return sql`${`{${ids.join(",")}}`}::uuid[]`;
 }

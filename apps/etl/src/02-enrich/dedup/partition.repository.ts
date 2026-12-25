@@ -1,5 +1,6 @@
 import { sql, type SQL } from "drizzle-orm";
 
+import { uuidArray } from "../../platform/shared/sql";
 import type { Executor } from "../loader/repositories/executor";
 
 import {
@@ -9,7 +10,7 @@ import {
   titleLevels,
   type PostingFacts,
 } from "./match-rules";
-import { repairUniqueVacancies, uuidArray } from "./unique-vacancy-rollup";
+import { repairUniqueVacancies } from "./unique-vacancy-rollup";
 
 export const ANN_TOP_N = 20;
 const ANN_EF_SEARCH = 100;

@@ -9,3 +9,8 @@ export function uuidList(ids: string[]): SQL {
     sql`, `,
   );
 }
+
+// One bound `uuid[]` parameter, so a full-corpus id list never hits the bind-parameter limit.
+export function uuidArray(ids: readonly string[]): SQL {
+  return sql`${`{${ids.join(",")}}`}::uuid[]`;
+}

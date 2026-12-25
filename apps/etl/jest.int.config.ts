@@ -13,6 +13,7 @@ const config: Config = {
   testMatch: ["<rootDir>/test/int/**/*.int.spec.ts"],
   moduleNameMapper: {
     "^@metahunt/database$": "<rootDir>/../../libs/database/src/index.ts",
+    "^@metahunt/resume$": "<rootDir>/../../libs/resume/src/index.ts",
   },
   // Exit with the real status code even if the pg pool keeps a handle open;
   // global-teardown still runs first to stop the container.

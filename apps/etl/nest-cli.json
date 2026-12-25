@@ -5,7 +5,16 @@
   "compilerOptions": {
     "deleteOutDir": true,
     "assets": [
-      { "include": "01-ingest/rss/workflows/**/*.ts", "outDir": "dist", "watchAssets": true }
+      {
+        "include": "01-ingest/rss/workflows/**/*.ts",
+        "outDir": "dist",
+        "watchAssets": true
+      },
+      {
+        "include": "resume/render/templates/**/*.typ",
+        "outDir": "dist",
+        "watchAssets": true
+      }
     ]
   }
 }

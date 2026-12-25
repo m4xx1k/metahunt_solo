@@ -70,7 +70,7 @@ export class CvController {
   ): Promise<CvIngestResult> {
     let text: string;
     if (file) {
-      text = await extractText(file);
+      text = await extractText(file.buffer);
     } else if (typeof body?.text === "string" && body.text.trim().length > 0) {
       text = body.text;
     } else {

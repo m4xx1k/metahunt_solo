@@ -12,6 +12,7 @@ const config: Config = {
   testMatch: ["<rootDir>/src/**/*.spec.ts"],
   moduleNameMapper: {
     "^@metahunt/database$": "<rootDir>/../../libs/database/src/index.ts",
+    "^@metahunt/resume$": "<rootDir>/../../libs/resume/src/index.ts",
   },
 };
 

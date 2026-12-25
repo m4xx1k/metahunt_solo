@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@11.1.3",
   "scripts": {
-    "build": "pnpm --filter @metahunt/database build && pnpm --filter @metahunt/etl build",
+    "build": "pnpm --filter @metahunt/database build && pnpm --filter @metahunt/resume build && pnpm --filter @metahunt/etl build",
     "build:web": "pnpm --filter @metahunt/web build",
     "build:all": "pnpm run build && pnpm run build:web",
     "start": "pnpm --filter @metahunt/etl start",
@@ -43,6 +43,7 @@
     "dedup:apply": "pnpm --filter @metahunt/database build && pnpm --filter @metahunt/etl build && node --env-file-if-exists=.env apps/etl/dist/02-enrich/dedup/dedup.cli.js apply",
     "dedup:eval": "pnpm --filter @metahunt/database build && pnpm --filter @metahunt/etl build && node --env-file-if-exists=.env apps/etl/dist/admin/dedup/dedup-eval.cli.js",
     "baml:identity:check": "node scripts/check-baml-production-identity.mjs",
+    "resume:try": "pnpm build && node --env-file-if-exists=.env apps/etl/dist/resume/eval/resume-try.cli.js",
     "eval": "ts-node --project tsconfig.json apps/etl/src/eval/run-eval.ts",
     "eval:dataset": "ts-node --project tsconfig.json apps/etl/src/eval/dataset/editor.ts",
     "skills:classify": "pnpm --filter @metahunt/database build && pnpm --filter @metahunt/etl build && node --env-file-if-exists=.env apps/etl/dist/03-discovery/ranking/classify-skills.cli.js",

@@ -31,14 +31,37 @@ import type {
   ExtractedLocation,
   ExtractedVacancy,
   ExtractedVacancyRequirementsV2,
+  ParsedResume,
   RequirementPriority,
   RequirementsV2Role,
+  ResumeCertificationDraft,
+  ResumeContactDraft,
+  ResumeContactType,
+  ResumeDate,
+  ResumeEdit,
+  ResumeEditOp,
+  ResumeEducationDraft,
+  ResumeEntryDraft,
+  ResumeExperienceDraft,
+  ResumeLanguageDraft,
+  ResumeLanguageLevel,
+  ResumeOtherSection,
+  ResumePeriod,
+  ResumeProjectDraft,
+  ResumeReview,
+  ResumeReviewKind,
+  ResumeSectionKind,
+  ResumeSkillGroupDraft,
+  ResumeSuggestion,
+  ResumeWorkFormat,
   Salary,
   Seniority,
   SkillCategory,
   SkillRequirement,
   SkillToClassify,
   Skills,
+  SuggestionCategory,
+  SuggestionSeverity,
   VacancyRequirementV2,
   WorkFormat,
 } from "./types";
@@ -101,6 +124,117 @@ export namespace partial_types {
     isTech?: boolean | null;
     seniority?: types.Seniority | null;
     requirements: VacancyRequirementV2[];
+  }
+  export interface ParsedResume {
+    isResume?: boolean | null;
+    sourceLanguage?: string | null;
+    name?: string | null;
+    headline?: string | null;
+    summary?: string | null;
+    city?: string | null;
+    country?: string | null;
+    contacts: ResumeContactDraft[];
+    experience: ResumeExperienceDraft[];
+    projects: ResumeProjectDraft[];
+    education: ResumeEducationDraft[];
+    skillGroups: ResumeSkillGroupDraft[];
+    certifications: ResumeCertificationDraft[];
+    languages: ResumeLanguageDraft[];
+    other: ResumeOtherSection[];
+    sectionOrder: types.ResumeSectionKind[];
+  }
+  export interface ResumeCertificationDraft {
+    name?: string | null;
+    issuer?: string | null;
+    issuedOn?: ResumeDate | null;
+    url?: string | null;
+  }
+  export interface ResumeContactDraft {
+    type?: types.ResumeContactType | null;
+    value?: string | null;
+  }
+  export interface ResumeDate {
+    year?: number | null;
+    month?: number | null;
+  }
+  export interface ResumeEdit {
+    op?: types.ResumeEditOp | null;
+    target?: string | null;
+    field?: string | null;
+    from?: string | null;
+    to?: string | null;
+    parent?: string | null;
+    after?: string | null;
+    value?: string | null;
+  }
+  export interface ResumeEducationDraft {
+    institution?: string | null;
+    degree?: string | null;
+    field?: string | null;
+    period?: ResumePeriod | null;
+    grade?: string | null;
+    bullets: string[];
+  }
+  export interface ResumeEntryDraft {
+    title?: string | null;
+    subtitle?: string | null;
+    period?: ResumePeriod | null;
+    url?: string | null;
+    bullets: string[];
+  }
+  export interface ResumeExperienceDraft {
+    organization?: string | null;
+    organizationUrl?: string | null;
+    role?: string | null;
+    employmentType?: string | null;
+    location?: string | null;
+    workFormat?: types.ResumeWorkFormat | null;
+    period?: ResumePeriod | null;
+    context?: string | null;
+    stack: string[];
+    bullets: string[];
+  }
+  export interface ResumeLanguageDraft {
+    language?: string | null;
+    level?: types.ResumeLanguageLevel | null;
+  }
+  export interface ResumeOtherSection {
+    kind?: types.ResumeSectionKind | null;
+    title?: string | null;
+    items: ResumeEntryDraft[];
+  }
+  export interface ResumePeriod {
+    start?: ResumeDate | null;
+    end?: ResumeDate | null;
+    ongoing?: boolean | null;
+  }
+  export interface ResumeProjectDraft {
+    name?: string | null;
+    role?: string | null;
+    url?: string | null;
+    period?: ResumePeriod | null;
+    context?: string | null;
+    stack: string[];
+    bullets: string[];
+  }
+  export interface ResumeReview {
+    score?: number | null;
+    summary?: string | null;
+    suggestions: ResumeSuggestion[];
+  }
+  export interface ResumeSkillGroupDraft {
+    name?: string | null;
+    skills: string[];
+  }
+  export interface ResumeSuggestion {
+    evidence?: string | null;
+    rationale?: string | null;
+    title?: string | null;
+    category?: types.SuggestionCategory | null;
+    severity?: types.SuggestionSeverity | null;
+    confidence?: number | null;
+    needsInput?: boolean | null;
+    edits: ResumeEdit[];
   }
   export interface Salary {
     min?: number | null;

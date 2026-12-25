@@ -33,14 +33,37 @@ import type {
   ExtractedLocation,
   ExtractedVacancy,
   ExtractedVacancyRequirementsV2,
+  ParsedResume,
   RequirementPriority,
   RequirementsV2Role,
+  ResumeCertificationDraft,
+  ResumeContactDraft,
+  ResumeContactType,
+  ResumeDate,
+  ResumeEdit,
+  ResumeEditOp,
+  ResumeEducationDraft,
+  ResumeEntryDraft,
+  ResumeExperienceDraft,
+  ResumeLanguageDraft,
+  ResumeLanguageLevel,
+  ResumeOtherSection,
+  ResumePeriod,
+  ResumeProjectDraft,
+  ResumeReview,
+  ResumeReviewKind,
+  ResumeSectionKind,
+  ResumeSkillGroupDraft,
+  ResumeSuggestion,
+  ResumeWorkFormat,
   Salary,
   Seniority,
   SkillCategory,
   SkillRequirement,
   SkillToClassify,
   Skills,
+  SuggestionCategory,
+  SuggestionSeverity,
   VacancyRequirementV2,
   WorkFormat,
 } from "./types";
@@ -222,6 +245,92 @@ export class HttpRequest {
       throw toBamlError(error);
     }
   }
+
+  ParseResume(
+    text: string,
+    knownSkills: string,
+    __baml_options__?: BamlCallOptions<never>,
+  ): HTTPRequest {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+
+      // Resolve client option to clientRegistry (client takes precedence)
+      let __clientRegistry__ = __baml_options__?.clientRegistry;
+      if (__baml_options__?.client) {
+        __clientRegistry__ = __clientRegistry__ || new ClientRegistry();
+        __clientRegistry__.setPrimary(__baml_options__.client);
+      }
+
+      return this.runtime.buildRequestSync(
+        "ParseResume",
+        {
+          text: text,
+          knownSkills: knownSkills,
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __clientRegistry__,
+        false,
+        __env__,
+      );
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+
+  ReviewResume(
+    kind: types.ResumeReviewKind,
+    resume: string,
+    context: string,
+    vacancy?: string | null,
+    focus?: string | null,
+    __baml_options__?: BamlCallOptions<never>,
+  ): HTTPRequest {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+
+      // Resolve client option to clientRegistry (client takes precedence)
+      let __clientRegistry__ = __baml_options__?.clientRegistry;
+      if (__baml_options__?.client) {
+        __clientRegistry__ = __clientRegistry__ || new ClientRegistry();
+        __clientRegistry__.setPrimary(__baml_options__.client);
+      }
+
+      return this.runtime.buildRequestSync(
+        "ReviewResume",
+        {
+          kind: kind,
+          resume: resume,
+          context: context,
+          vacancy: vacancy ?? null,
+          focus: focus ?? null,
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __clientRegistry__,
+        false,
+        __env__,
+      );
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
 }
 
 export class HttpStreamRequest {
@@ -380,6 +489,92 @@ export class HttpStreamRequest {
         "ExtractVacancyRequirementsV2",
         {
           text: text,
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __clientRegistry__,
+        true,
+        __env__,
+      );
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+
+  ParseResume(
+    text: string,
+    knownSkills: string,
+    __baml_options__?: BamlCallOptions<never>,
+  ): HTTPRequest {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+
+      // Resolve client option to clientRegistry (client takes precedence)
+      let __clientRegistry__ = __baml_options__?.clientRegistry;
+      if (__baml_options__?.client) {
+        __clientRegistry__ = __clientRegistry__ || new ClientRegistry();
+        __clientRegistry__.setPrimary(__baml_options__.client);
+      }
+
+      return this.runtime.buildRequestSync(
+        "ParseResume",
+        {
+          text: text,
+          knownSkills: knownSkills,
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __clientRegistry__,
+        true,
+        __env__,
+      );
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+
+  ReviewResume(
+    kind: types.ResumeReviewKind,
+    resume: string,
+    context: string,
+    vacancy?: string | null,
+    focus?: string | null,
+    __baml_options__?: BamlCallOptions<never>,
+  ): HTTPRequest {
+    try {
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+
+      // Resolve client option to clientRegistry (client takes precedence)
+      let __clientRegistry__ = __baml_options__?.clientRegistry;
+      if (__baml_options__?.client) {
+        __clientRegistry__ = __clientRegistry__ || new ClientRegistry();
+        __clientRegistry__.setPrimary(__baml_options__.client);
+      }
+
+      return this.runtime.buildRequestSync(
+        "ReviewResume",
+        {
+          kind: kind,
+          resume: resume,
+          context: context,
+          vacancy: vacancy ?? null,
+          focus: focus ?? null,
         },
         this.ctxManager.cloneContext(),
         __baml_options__?.tb?.__tb(),

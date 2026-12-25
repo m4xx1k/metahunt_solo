@@ -43,14 +43,37 @@ import type {
   ExtractedLocation,
   ExtractedVacancy,
   ExtractedVacancyRequirementsV2,
+  ParsedResume,
   RequirementPriority,
   RequirementsV2Role,
+  ResumeCertificationDraft,
+  ResumeContactDraft,
+  ResumeContactType,
+  ResumeDate,
+  ResumeEdit,
+  ResumeEditOp,
+  ResumeEducationDraft,
+  ResumeEntryDraft,
+  ResumeExperienceDraft,
+  ResumeLanguageDraft,
+  ResumeLanguageLevel,
+  ResumeOtherSection,
+  ResumePeriod,
+  ResumeProjectDraft,
+  ResumeReview,
+  ResumeReviewKind,
+  ResumeSectionKind,
+  ResumeSkillGroupDraft,
+  ResumeSuggestion,
+  ResumeWorkFormat,
   Salary,
   Seniority,
   SkillCategory,
   SkillRequirement,
   SkillToClassify,
   Skills,
+  SuggestionCategory,
+  SuggestionSeverity,
   VacancyRequirementV2,
   WorkFormat,
 } from "./types";
@@ -385,6 +408,138 @@ export class BamlSyncClient {
         __options__.watchers,
       );
       return __raw__.parsed(false) as types.ExtractedVacancyRequirementsV2;
+    } catch (error: any) {
+      throw toBamlError(error);
+    }
+  }
+
+  ParseResume(
+    text: string,
+    knownSkills: string,
+    __baml_options__?: BamlCallOptions<never>,
+  ): types.ParsedResume {
+    try {
+      const __options__ = { ...this.bamlOptions, ...(__baml_options__ || {}) };
+      const __signal__ = __options__.signal;
+
+      if (__signal__?.aborted) {
+        throw new BamlAbortError("Operation was aborted", __signal__.reason);
+      }
+
+      // Check if onTick is provided and reject for sync operations
+      if (__options__.onTick) {
+        throw new Error(
+          "onTick is not supported for synchronous functions. Please use the async client instead.",
+        );
+      }
+
+      const __collector__ = __options__.collector
+        ? Array.isArray(__options__.collector)
+          ? __options__.collector
+          : [__options__.collector]
+        : [];
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+
+      // Resolve client option to clientRegistry (client takes precedence)
+      let __clientRegistry__ = __options__.clientRegistry;
+      if (__options__.client) {
+        __clientRegistry__ = __clientRegistry__ || new ClientRegistry();
+        __clientRegistry__.setPrimary(__options__.client);
+      }
+
+      const __raw__ = this.runtime.callFunctionSync(
+        "ParseResume",
+        {
+          text: text,
+          knownSkills: knownSkills,
+        },
+        this.ctxManager.cloneContext(),
+        __options__.tb?.__tb(),
+        __clientRegistry__,
+        __collector__,
+        __options__.tags || {},
+        __env__,
+        __signal__,
+        __options__.watchers,
+      );
+      return __raw__.parsed(false) as types.ParsedResume;
+    } catch (error: any) {
+      throw toBamlError(error);
+    }
+  }
+
+  ReviewResume(
+    kind: types.ResumeReviewKind,
+    resume: string,
+    context: string,
+    vacancy?: string | null,
+    focus?: string | null,
+    __baml_options__?: BamlCallOptions<never>,
+  ): types.ResumeReview {
+    try {
+      const __options__ = { ...this.bamlOptions, ...(__baml_options__ || {}) };
+      const __signal__ = __options__.signal;
+
+      if (__signal__?.aborted) {
+        throw new BamlAbortError("Operation was aborted", __signal__.reason);
+      }
+
+      // Check if onTick is provided and reject for sync operations
+      if (__options__.onTick) {
+        throw new Error(
+          "onTick is not supported for synchronous functions. Please use the async client instead.",
+        );
+      }
+
+      const __collector__ = __options__.collector
+        ? Array.isArray(__options__.collector)
+          ? __options__.collector
+          : [__options__.collector]
+        : [];
+      const __rawEnv__ = __baml_options__?.env
+        ? { ...process.env, ...__baml_options__.env }
+        : { ...process.env };
+      const __env__: Record<string, string> = Object.fromEntries(
+        Object.entries(__rawEnv__).filter(([_, value]) => value !== undefined) as [
+          string,
+          string,
+        ][],
+      );
+
+      // Resolve client option to clientRegistry (client takes precedence)
+      let __clientRegistry__ = __options__.clientRegistry;
+      if (__options__.client) {
+        __clientRegistry__ = __clientRegistry__ || new ClientRegistry();
+        __clientRegistry__.setPrimary(__options__.client);
+      }
+
+      const __raw__ = this.runtime.callFunctionSync(
+        "ReviewResume",
+        {
+          kind: kind,
+          resume: resume,
+          context: context,
+          vacancy: vacancy ?? null,
+          focus: focus ?? null,
+        },
+        this.ctxManager.cloneContext(),
+        __options__.tb?.__tb(),
+        __clientRegistry__,
+        __collector__,
+        __options__.tags || {},
+        __env__,
+        __signal__,
+        __options__.watchers,
+      );
+      return __raw__.parsed(false) as types.ResumeReview;
     } catch (error: any) {
       throw toBamlError(error);
     }
